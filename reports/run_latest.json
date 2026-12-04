@@ -1,20 +1,21 @@
 {
   "repo": ".",
   "project_name": "RepoStory",
+  "self_analysis": true,
   "provider": "deterministic (no LLM)",
   "retrieval": {
     "requested_mode": "bm25",
     "mode": "bm25",
-    "chunks": 412,
+    "chunks": 446,
     "embedding_model": null,
     "dense_available": false,
     "notes": []
   },
-  "post": "Most portfolio projects describe what they built. This one can explain itself.\n\nRepoStory is a self-reflective repository analyst. It scans a codebase, retrieves the evidence that matters, drafts a LinkedIn post, scores that draft against a rubric, and rewrites it until the claims are grounded. The post you are reading was produced by the same loop it describes.\n\nThis is the final capstone of the AI Academy Engineering Track at Ciklum. It builds on my Module 4 RAG chatbot, which turned 78 lecture pages into 88 chunks with BGE embeddings, ChromaDB and hybrid retrieval. The capstone adds the missing layer: tool calling, self-critique and a measurable revision loop.\n\nUnder the hood, the pipeline has four stages. A structure-aware index splits Markdown by heading and Python by AST node, then stores the path, line range and heading with every chunk. A hybrid BM25 + embedding retrieval layer fuses keyword and vector candidates with reciprocal rank fusion. A tool registry gives the agent repository stats, file inspection, code search, context lookup, drafting, scoring and saving. The loop is plan, act, observe, reflect.\n\nOn this repository, the index covers 39 files and 412 chunks across 25 Python files (5,707 lines of code and tests). The agent exposes 11 tools and a 100-point rubric. The evaluation measures retrieval hit@3 and the rubric delta between the first draft and the final post; on 14 labelled queries, hit@1 is 64% and hit@3 is 100%, so \"it looks good\" is not the success criterion.\n\nThe main lesson: fluent prose is cheap; traceable prose is the hard part. A rubric makes self-review concrete, and retrieval evaluation separates a bad answer from bad evidence. The agent still needs a human before anything is published, but the reasoning is inspectable.\n\nIf you are building agentic systems, start with the evaluation, then earn the prose. I would be glad to compare notes.\n\n#AIAcademy #Ciklum #AgenticAI #RAG #GenerativeAI",
+  "post": "Most portfolio projects describe what they built. This one can explain itself.\n\nRepoStory is a self-reflective repository analyst. It scans a codebase, retrieves the evidence that matters, drafts a LinkedIn post, scores that draft against a rubric, and rewrites it until the claims are grounded. The post you are reading was produced by the same loop it describes.\n\nThis is the final capstone of the AI Academy Engineering Track at Ciklum. It builds on my Module 4 RAG chatbot, which turned 78 lecture pages into 88 chunks with BGE embeddings, ChromaDB and hybrid retrieval. The capstone adds the missing layer: tool calling, self-critique and a measurable revision loop.\n\nUnder the hood, the pipeline has four stages. A structure-aware index splits Markdown by heading and Python by AST node, then stores the path, line range and heading with every chunk. A hybrid BM25 + embedding retrieval layer fuses keyword and vector candidates with reciprocal rank fusion. A tool registry gives the agent repository stats, file inspection, code search, context lookup, drafting, scoring and saving. The loop is plan, act, observe, reflect.\n\nOn this repository, the index covers 39 files and 446 chunks across 25 Python files (6,306 lines of code and tests). The agent exposes 11 tools and a 100-point rubric. The evaluation measures retrieval hit@3 and the rubric delta between the first draft and the final post; on 14 labelled queries, hit@1 is 57% and hit@3 is 100%, so \"it looks good\" is not the success criterion.\n\nThe main lesson: fluent prose is cheap; traceable prose is the hard part. A rubric makes self-review concrete, and retrieval evaluation separates a bad answer from bad evidence. The agent still needs a human before anything is published, but the reasoning is inspectable.\n\nIf you are building agentic systems, start with the evaluation, then earn the prose. I would be glad to compare notes.\n\n#AIAcademy #Ciklum #AgenticAI #RAG #GenerativeAI",
   "drafts": [
     {
       "version": 1,
-      "text": "Most portfolio projects describe what they built. This one can explain itself.\n\nRepoStory is a self-reflective repository analyst. It scans a codebase, retrieves the evidence that matters, drafts a LinkedIn post, scores that draft against a rubric, and rewrites it until the claims are grounded. The post you are reading was produced by the same loop it describes.\n\nUnder the hood, the pipeline has four stages. A structure-aware index splits Markdown by heading and Python by AST node, then stores the path, line range and heading with every chunk. A hybrid BM25 + embedding retrieval layer fuses keyword and vector candidates with reciprocal rank fusion. A tool registry gives the agent repository stats, file inspection, code search, context lookup, drafting, scoring and saving. The loop is plan, act, observe, reflect.\n\nOn this repository, the index covers 39 files and 412 chunks across 25 Python files (5,707 lines of code and tests). The agent exposes 11 tools and a 100-point rubric. The evaluation measures retrieval hit@3 and the rubric delta between the first draft and the final post; on 14 labelled queries, hit@1 is 64% and hit@3 is 100%, so \"it looks good\" is not the success criterion.\n\nThe main lesson: fluent prose is cheap; traceable prose is the hard part. A rubric makes self-review concrete, and retrieval evaluation separates a bad answer from bad evidence. The agent still needs a human before anything is published, but the reasoning is inspectable.",
+      "text": "Most portfolio projects describe what they built. This one can explain itself.\n\nRepoStory is a self-reflective repository analyst. It scans a codebase, retrieves the evidence that matters, drafts a LinkedIn post, scores that draft against a rubric, and rewrites it until the claims are grounded. The post you are reading was produced by the same loop it describes.\n\nUnder the hood, the pipeline has four stages. A structure-aware index splits Markdown by heading and Python by AST node, then stores the path, line range and heading with every chunk. A hybrid BM25 + embedding retrieval layer fuses keyword and vector candidates with reciprocal rank fusion. A tool registry gives the agent repository stats, file inspection, code search, context lookup, drafting, scoring and saving. The loop is plan, act, observe, reflect.\n\nOn this repository, the index covers 39 files and 446 chunks across 25 Python files (6,306 lines of code and tests). The agent exposes 11 tools and a 100-point rubric. The evaluation measures retrieval hit@3 and the rubric delta between the first draft and the final post; on 14 labelled queries, hit@1 is 57% and hit@3 is 100%, so \"it looks good\" is not the success criterion.\n\nThe main lesson: fluent prose is cheap; traceable prose is the hard part. A rubric makes self-review concrete, and retrieval evaluation separates a bad answer from bad evidence. The agent still needs a human before anything is published, but the reasoning is inspectable.",
       "critique": {
         "total": 69,
         "scores": {
@@ -51,8 +52,8 @@
             "code": "missing_why",
             "dimension": "completeness",
             "severity": "medium",
-            "message": "The post does not explain why it was built.",
-            "fix": "Add the AI Academy / Ciklum motivation."
+            "message": "The post does not explain why the project matters.",
+            "fix": "Add the motivation or the problem it addresses."
           },
           {
             "code": "missing_hashtags",
@@ -77,8 +78,8 @@
         "evidence_coverage": 1.0,
         "supported_claims": [
           "39 files",
-          "412 chunks",
-          "707 lines",
+          "446 chunks",
+          "306 lines",
           "11 tools",
           "BM25",
           "AST",
@@ -92,8 +93,9 @@
         }
       },
       "evidence_ids": [
-        "E1",
+        "E2",
         "E3",
+        "E5",
         "E6",
         "E7",
         "E8",
@@ -106,6 +108,7 @@
         "E15",
         "E20",
         "E22",
+        "E23",
         "E24",
         "E25",
         "E26",
@@ -122,7 +125,7 @@
     },
     {
       "version": 2,
-      "text": "Most portfolio projects describe what they built. This one can explain itself.\n\nRepoStory is a self-reflective repository analyst. It scans a codebase, retrieves the evidence that matters, drafts a LinkedIn post, scores that draft against a rubric, and rewrites it until the claims are grounded. The post you are reading was produced by the same loop it describes.\n\nThis is the final capstone of the AI Academy Engineering Track at Ciklum. It builds on my Module 4 RAG chatbot, which turned 78 lecture pages into 88 chunks with BGE embeddings, ChromaDB and hybrid retrieval. The capstone adds the missing layer: tool calling, self-critique and a measurable revision loop.\n\nUnder the hood, the pipeline has four stages. A structure-aware index splits Markdown by heading and Python by AST node, then stores the path, line range and heading with every chunk. A hybrid BM25 + embedding retrieval layer fuses keyword and vector candidates with reciprocal rank fusion. A tool registry gives the agent repository stats, file inspection, code search, context lookup, drafting, scoring and saving. The loop is plan, act, observe, reflect.\n\nOn this repository, the index covers 39 files and 412 chunks across 25 Python files (5,707 lines of code and tests). The agent exposes 11 tools and a 100-point rubric. The evaluation measures retrieval hit@3 and the rubric delta between the first draft and the final post; on 14 labelled queries, hit@1 is 64% and hit@3 is 100%, so \"it looks good\" is not the success criterion.\n\nThe main lesson: fluent prose is cheap; traceable prose is the hard part. A rubric makes self-review concrete, and retrieval evaluation separates a bad answer from bad evidence. The agent still needs a human before anything is published, but the reasoning is inspectable.\n\nIf you are building agentic systems, start with the evaluation, then earn the prose. I would be glad to compare notes.\n\n#AIAcademy #Ciklum #AgenticAI #RAG #GenerativeAI",
+      "text": "Most portfolio projects describe what they built. This one can explain itself.\n\nRepoStory is a self-reflective repository analyst. It scans a codebase, retrieves the evidence that matters, drafts a LinkedIn post, scores that draft against a rubric, and rewrites it until the claims are grounded. The post you are reading was produced by the same loop it describes.\n\nThis is the final capstone of the AI Academy Engineering Track at Ciklum. It builds on my Module 4 RAG chatbot, which turned 78 lecture pages into 88 chunks with BGE embeddings, ChromaDB and hybrid retrieval. The capstone adds the missing layer: tool calling, self-critique and a measurable revision loop.\n\nUnder the hood, the pipeline has four stages. A structure-aware index splits Markdown by heading and Python by AST node, then stores the path, line range and heading with every chunk. A hybrid BM25 + embedding retrieval layer fuses keyword and vector candidates with reciprocal rank fusion. A tool registry gives the agent repository stats, file inspection, code search, context lookup, drafting, scoring and saving. The loop is plan, act, observe, reflect.\n\nOn this repository, the index covers 39 files and 446 chunks across 25 Python files (6,306 lines of code and tests). The agent exposes 11 tools and a 100-point rubric. The evaluation measures retrieval hit@3 and the rubric delta between the first draft and the final post; on 14 labelled queries, hit@1 is 57% and hit@3 is 100%, so \"it looks good\" is not the success criterion.\n\nThe main lesson: fluent prose is cheap; traceable prose is the hard part. A rubric makes self-review concrete, and retrieval evaluation separates a bad answer from bad evidence. The agent still needs a human before anything is published, but the reasoning is inspectable.\n\nIf you are building agentic systems, start with the evaluation, then earn the prose. I would be glad to compare notes.\n\n#AIAcademy #Ciklum #AgenticAI #RAG #GenerativeAI",
       "critique": {
         "total": 100,
         "scores": {
@@ -146,8 +149,8 @@
         "supported_claims": [
           "88 chunks",
           "39 files",
-          "412 chunks",
-          "707 lines",
+          "446 chunks",
+          "306 lines",
           "11 tools",
           "BM25",
           "BGE",
@@ -167,9 +170,9 @@
         }
       },
       "evidence_ids": [
-        "E1",
+        "E2",
         "E3",
-        "E4",
+        "E5",
         "E6",
         "E7",
         "E8",
@@ -186,6 +189,7 @@
         "E19",
         "E20",
         "E22",
+        "E23",
         "E24",
         "E25",
         "E26",
@@ -207,11 +211,11 @@
       "tool": "repo_overview",
       "args": {},
       "ok": true,
-      "summary": "39 files, 6554 lines (5707 code/test), 412 chunks, 2 dependencies",
+      "summary": "39 files, 7156 lines (6306 code/test), 446 chunks, 2 dependencies",
       "latency_ms": 0,
       "evidence_ids": [],
       "observation": {
-        "preview": "{\"root\": \".\", \"files\": 39, \"by_kind\": {\"code\": 17, \"config\": 3, \"context\": 3, \"docs\": 5, \"other\": 2, \"test\": 9}, \"by_language\": {\"Python\": 25, \"PowerShell\": 1}, \"loc\": 6554, \"code_loc\": 5707, \"top_dirs\": [{\"name\": \"repopost\", \"files\": 14, \"loc\": 4700}, {\"name\": \"(root)\", \"files\": 11, \"loc\": 892}, {\"name\": \"tests\", \"files\": 9, \"loc\": 629}, {\"name\": \"corpus\", \"files\": 3, \"loc\": 162}, {\"name\": \"scripts\", \"files\": 1, \"loc\": 90}, {\"name\": \".github\", \"files\": 1, \"loc\": 81}], \"dependencies\": [\"sentence-transformers\", \"openai\"], \"entrypoints\": [\"agent.py\", \"evaluate.py\", \"repopost/agent.py\", \"repopost/corpus.py\"], \"git\": {\"available\": true, \"branch\": \"main\", \"remote\": \"git@github.com:imfaber/repostory.git\", \"commit_count\": 1, \"dirty_files\": 1, \"recent_commits\": [{\"hash\": \"3197ca5\", \"author\": \"Fabrizio Meinero\", \"date\": \"2026-12-04\", \"subject\": \"RepoStory: self-reflective repository-to-LinkedIn agent\"}]}, \"secret_findings\": 3, \"skipped\": {}, \"chunks_indexed\": 412, \"tools_available\": 11, \"retrieval_mode\": \"bm25\", \"retrieval_hit1\": 0.643, \"retrieval_hit3\": 1.0, \"retrieval_hit5\": 1.0, \"retrieval_mrr\": 0.798, \"retrieval_cases\": 14}"
+        "preview": "{\"root\": \".\", \"files\": 39, \"by_kind\": {\"code\": 17, \"config\": 3, \"context\": 3, \"docs\": 5, \"other\": 2, \"test\": 9}, \"by_language\": {\"Python\": 25, \"PowerShell\": 1}, \"loc\": 7156, \"code_loc\": 6306, \"top_dirs\": [{\"name\": \"repopost\", \"files\": 14, \"loc\": 5219}, {\"name\": \"(root)\", \"files\": 11, \"loc\": 910}, {\"name\": \"tests\", \"files\": 9, \"loc\": 694}, {\"name\": \"corpus\", \"files\": 3, \"loc\": 162}, {\"name\": \"scripts\", \"files\": 1, \"loc\": 90}, {\"name\": \".github\", \"files\": 1, \"loc\": 81}], \"dependencies\": [\"sentence-transformers\", \"openai\"], \"entrypoints\": [\"agent.py\", \"evaluate.py\", \"repopost/agent.py\", \"repopost/corpus.py\"], \"git\": {\"available\": true, \"branch\": \"main\", \"remote\": \"git@github.com:imfaber/repostory.git\", \"commit_count\": 3, \"dirty_files\": 10, \"recent_commits\": [{\"hash\": \"a82b974\", \"author\": \"Fabrizio Meinero\", \"date\": \"2026-12-04\", \"subject\": \"Analyse the repository passed to --repo\"}, {\"hash\": \"3fcd561\", \"author\": \"Fabrizio Meinero\", \"date\": \"2026-12-04\", \"subject\": \"Sanitize local paths in reports and demo docs\"}, {\"hash\": \"3197ca5\", \"author\": \"Fabrizio Meinero\", \"date\": \"2026-12-04\", \"subject\": \"RepoStory: self-reflective..."
       }
     },
     {
@@ -235,29 +239,29 @@
         "query": "what does RepoStory do and what problem does it solve",
         "hits": [
           {
+            "path": "repopost/agent.py",
+            "heading": "class RepoStoryAgent",
+            "score": 0.021587
+          },
+          {
             "path": "README.md",
             "heading": "RepoStory > Generated artefacts",
-            "score": 0.021587
+            "score": 0.020606
+          },
+          {
+            "path": "repopost/critic.py",
+            "heading": "class Critic",
+            "score": 0.020328
           },
           {
             "path": "repopost/agent.py",
             "heading": "class RepoStoryAgent",
-            "score": 0.02125
+            "score": 0.020299
           },
           {
             "path": "README.md",
             "heading": "RepoStory",
-            "score": 0.020299
-          },
-          {
-            "path": "repopost/agent.py",
-            "heading": "class RepoStoryAgent",
-            "score": 0.01863
-          },
-          {
-            "path": "DEMO.md",
-            "heading": "Demo guide > The 3-minute script > 0:00–0:25 — The problem",
-            "score": 0.018361
+            "score": 0.019429
           }
         ]
       }
@@ -271,7 +275,7 @@
       },
       "ok": true,
       "summary": "5 hit(s) for 'repository indexing chunking structure aware context headers'",
-      "latency_ms": 2,
+      "latency_ms": 1,
       "evidence_ids": [
         "E6",
         "E7",
@@ -294,17 +298,17 @@
           },
           {
             "path": "corpus/context/ai_academy_ciklum.md",
-            "heading": "AI Academy Engineering Track at Ciklum — capstone context > The programme",
+            "heading": "AI Academy Engineering Track at Ciklum — capstone context",
             "score": 0.023492
           },
           {
             "path": "corpus/context/ai_academy_ciklum.md",
-            "heading": "AI Academy Engineering Track at Ciklum — capstone context > Deliverables",
+            "heading": "AI Academy Engineering Track at Ciklum — capstone context > The programme",
             "score": 0.023125
           },
           {
             "path": "corpus/context/ai_academy_ciklum.md",
-            "heading": "AI Academy Engineering Track at Ciklum — capstone context",
+            "heading": "AI Academy Engineering Track at Ciklum — capstone context > Deliverables",
             "score": 0.022769
           }
         ]
@@ -319,7 +323,7 @@
       },
       "ok": true,
       "summary": "5 hit(s) for 'hybrid retrieval BM25 embeddings reciprocal rank fusion'",
-      "latency_ms": 2,
+      "latency_ms": 1,
       "evidence_ids": [
         "E11",
         "E12",
@@ -381,7 +385,7 @@
           {
             "path": "AI-Agentic-System-Final-Assignment.md",
             "heading": "AI-Agentic System — Final Assignment (AI Academy Engineering Track) > 📘 What to Do > Tool-Calling Mechanisms",
-            "score": 0.018507
+            "score": 0.018235
           },
           {
             "path": "repopost/tools.py",
@@ -415,7 +419,7 @@
       },
       "ok": true,
       "summary": "5 hit(s) for 'critic rubric self reflection revision'",
-      "latency_ms": 1,
+      "latency_ms": 0,
       "evidence_ids": [
         "E21",
         "E22",
@@ -437,19 +441,19 @@
             "score": 0.01697
           },
           {
-            "path": "repopost/critic.py",
-            "heading": "class Critic",
-            "score": 0.016716
+            "path": "architecture.mmd",
+            "heading": "architecture",
+            "score": 0.016393
+          },
+          {
+            "path": "README.md",
+            "heading": "RepoStory > Architecture",
+            "score": 0.016129
           },
           {
             "path": "tests/test_composer.py",
             "heading": "class ComposerTests",
-            "score": 0.016471
-          },
-          {
-            "path": "architecture.mmd",
-            "heading": "architecture",
-            "score": 0.016393
+            "score": 0.016
           }
         ]
       }
@@ -495,8 +499,8 @@
             "score": 0.0175
           },
           {
-            "path": "repopost/evaluation.py",
-            "heading": "def render_evaluation_markdown",
+            "path": "corpus/context/module4_notes.md",
+            "heading": "Module 4 lecture notes — RAG foundations applied in RepoStory > How RepoStory applies the notes",
             "score": 0.017231
           }
         ]
@@ -513,11 +517,11 @@
       "summary": "5 context hit(s) for 'AI Academy Ciklum capstone final project context'",
       "latency_ms": 0,
       "evidence_ids": [
-        "E10",
+        "E8",
         "E7",
         "E29",
         "E30",
-        "E8"
+        "E9"
       ],
       "observation": {
         "query": "AI Academy Ciklum capstone final project context",
@@ -559,7 +563,7 @@
       },
       "ok": true,
       "summary": "5 context hit(s) for 'Module 4 RAG chatbot predecessor lecture slides chunks BGE ChromaDB'",
-      "latency_ms": 0,
+      "latency_ms": 1,
       "evidence_ids": [
         "E31",
         "E11",
@@ -603,11 +607,11 @@
       "tool": "git_history",
       "args": {},
       "ok": true,
-      "summary": "1 commits on 'main' (1 dirty files)",
+      "summary": "3 commits on 'main' (10 dirty files)",
       "latency_ms": 0,
       "evidence_ids": [],
       "observation": {
-        "preview": "{\"available\": true, \"branch\": \"main\", \"remote\": \"git@github.com:imfaber/repostory.git\", \"commit_count\": 1, \"dirty_files\": 1, \"recent_commits\": [{\"hash\": \"3197ca5\", \"author\": \"Fabrizio Meinero\", \"date\": \"2026-12-04\", \"subject\": \"RepoStory: self-reflective repository-to-LinkedIn agent\"}]}"
+        "preview": "{\"available\": true, \"branch\": \"main\", \"remote\": \"git@github.com:imfaber/repostory.git\", \"commit_count\": 3, \"dirty_files\": 10, \"recent_commits\": [{\"hash\": \"a82b974\", \"author\": \"Fabrizio Meinero\", \"date\": \"2026-12-04\", \"subject\": \"Analyse the repository passed to --repo\"}, {\"hash\": \"3fcd561\", \"author\": \"Fabrizio Meinero\", \"date\": \"2026-12-04\", \"subject\": \"Sanitize local paths in reports and demo docs\"}, {\"hash\": \"3197ca5\", \"author\": \"Fabrizio Meinero\", \"date\": \"2026-12-04\", \"subject\": \"RepoStory: self-reflective repository-to-LinkedIn agent\"}]}"
       }
     },
     {
@@ -618,11 +622,12 @@
         "include_context": false
       },
       "ok": true,
-      "summary": "Drafted 1475 chars using 25 evidence item(s)",
-      "latency_ms": 2,
+      "summary": "Drafted 1475 chars using 27 evidence item(s)",
+      "latency_ms": 3,
       "evidence_ids": [
-        "E1",
+        "E2",
         "E3",
+        "E5",
         "E6",
         "E7",
         "E8",
@@ -635,6 +640,7 @@
         "E15",
         "E20",
         "E22",
+        "E23",
         "E24",
         "E25",
         "E26",
@@ -648,22 +654,23 @@
         "E34"
       ],
       "observation": {
-        "preview": "{\"text\": \"Most portfolio projects describe what they built. This one can explain itself.\\n\\nRepoStory is a self-reflective repository analyst. It scans a codebase, retrieves the evidence that matters, drafts a LinkedIn post, scores that draft against a rubric, and rewrites it until the claims are grounded. The post you are reading was produced by the same loop it describes.\\n\\nUnder the hood, the pipeline has four stages. A structure-aware index splits Markdown by heading and Python by AST node, then stores the path, line range and heading with every chunk. A hybrid BM25 + embedding retrieval layer fuses keyword and vector candidates with reciprocal rank fusion. A tool registry gives the agent repository stats, file inspection, code search, context lookup, drafting, scoring and saving. The loop is plan, act, observe, reflect.\\n\\nOn this repository, the index covers 39 files and 412 chunks across 25 Python files (5,707 lines of code and tests). The agent exposes 11 tools and a 100-point rubric. The evaluation measures retrieval hit@3 and the rubric delta between the first draft and the final post; on 14 labelled queries, hit@1 is 64% and hit@3 is 100%, so \\\"it looks good\\\" is..."
+        "preview": "{\"text\": \"Most portfolio projects describe what they built. This one can explain itself.\\n\\nRepoStory is a self-reflective repository analyst. It scans a codebase, retrieves the evidence that matters, drafts a LinkedIn post, scores that draft against a rubric, and rewrites it until the claims are grounded. The post you are reading was produced by the same loop it describes.\\n\\nUnder the hood, the pipeline has four stages. A structure-aware index splits Markdown by heading and Python by AST node, then stores the path, line range and heading with every chunk. A hybrid BM25 + embedding retrieval layer fuses keyword and vector candidates with reciprocal rank fusion. A tool registry gives the agent repository stats, file inspection, code search, context lookup, drafting, scoring and saving. The loop is plan, act, observe, reflect.\\n\\nOn this repository, the index covers 39 files and 446 chunks across 25 Python files (6,306 lines of code and tests). The agent exposes 11 tools and a 100-point rubric. The evaluation measures retrieval hit@3 and the rubric delta between the first draft and the final post; on 14 labelled queries, hit@1 is 57% and hit@3 is 100%, so \\\"it looks good\\\" is..."
       }
     },
     {
       "step": 12,
       "tool": "revise_post",
       "args": {
-        "text": "Most portfolio projects describe what they built. This one can explain itself.\n\nRepoStory is a self-reflective repository analyst. It scans a codebase, retrieves the evidence that matters, drafts a LinkedIn post, scores that draft against a rubric, and rewrites it until the claims are grounded. The post you are reading was produced by the same loop it describes.\n\nUnder the hood, the pipeline has four stages. A structure-aware index splits Markdown by heading and Python by AST node, then stores the path, line range and heading with every chunk. A hybrid BM25 + embedding retrieval layer fuses keyword and vector candidates with reciprocal rank fusion. A tool registry gives the agent repository stats, file inspection, code search, context lookup, drafting, scoring and saving. The loop is plan, act, observe, reflect.\n\nOn this repository, the index covers 39 files and 412 chunks across 25 Python files (5,707 lines of code and tests). The agent exposes 11 tools and a 100-point rubric. The evaluation measures retrieval hit@3 and the rubric delta between the first draft and the final post; on 14 labelled queries, hit@1 is 64% and hit@3 is 100%, so \"it looks good\" is not the success criterion.\n\nThe main lesson: fluent prose is cheap; traceable prose is the hard part. A rubric makes self-review concrete, and retrieval evaluation separates a bad answer from bad evidence. The agent still needs a human before anything is published, but the reasoning is inspectable.",
+        "text": "Most portfolio projects describe what they built. This one can explain itself.\n\nRepoStory is a self-reflective repository analyst. It scans a codebase, retrieves the evidence that matters, drafts a LinkedIn post, scores that draft against a rubric, and rewrites it until the claims are grounded. The post you are reading was produced by the same loop it describes.\n\nUnder the hood, the pipeline has four stages. A structure-aware index splits Markdown by heading and Python by AST node, then stores the path, line range and heading with every chunk. A hybrid BM25 + embedding retrieval layer fuses keyword and vector candidates with reciprocal rank fusion. A tool registry gives the agent repository stats, file inspection, code search, context lookup, drafting, scoring and saving. The loop is plan, act, observe, reflect.\n\nOn this repository, the index covers 39 files and 446 chunks across 25 Python files (6,306 lines of code and tests). The agent exposes 11 tools and a 100-point rubric. The evaluation measures retrieval hit@3 and the rubric delta between the first draft and the final post; on 14 labelled queries, hit@1 is 57% and hit@3 is 100%, so \"it looks good\" is not the success criterion.\n\nThe main lesson: fluent prose is cheap; traceable prose is the hard part. A rubric makes self-review concrete, and retrieval evaluation separates a bad answer from bad evidence. The agent still needs a human before anything is published, but the reasoning is inspectable.",
         "angle": "technical"
       },
       "ok": true,
       "summary": "Revised 69 -> 100/100 (6 -> 0 issues)",
-      "latency_ms": 7,
+      "latency_ms": 6,
       "evidence_ids": [
-        "E1",
+        "E2",
         "E3",
+        "E5",
         "E6",
         "E7",
         "E8",
@@ -676,6 +683,7 @@
         "E15",
         "E20",
         "E22",
+        "E23",
         "E24",
         "E25",
         "E26",
@@ -696,61 +704,61 @@
   "evidence": [
     {
       "id": "E1",
-      "chunk_id": "chk_9045e13de8cb3fad95e5",
-      "path": "README.md",
-      "heading": "RepoStory > Generated artefacts",
-      "start_line": 37,
-      "end_line": 49,
-      "excerpt": "## Generated artefacts\n\n| Artefact | Path | What it shows |\n|---|---|---|\n| LinkedIn post | [`reports/linkedin_post.md`](reports/linkedin_post.md) | The final, human-reviewable post |\n| Run report | [`reports/run_latest.md`](reports/run_latest.md) | Tool trace, evidence ledger, score delta |\n| Machine-readable run | [`reports/run_latest.json`](reports/run_latest.json) | Same data as JSON |\n| Social card | [`reports/social_card.svg`](reports/social_card.svg) | A 1200×630 card generated from the run |\n| Evaluation | [`reports/evaluation.md`](reports/evaluation.md) | Retrieval metrics and reflection gain |\n| Ollama-assisted run | [`reports/run_ollama.md`](reports/run_ollama.md) | The same...",
+      "chunk_id": "chk_25b52d9d89cc2dc67950",
+      "path": "repopost/agent.py",
+      "heading": "class RepoStoryAgent",
+      "start_line": 481,
+      "end_line": 504,
+      "excerpt": "def _detect_self_analysis(root: Path) -> bool:\n \"\"\"True only for the RepoStory checkout itself.\"\"\"\n\n return (root / \"repopost\" / \"agent.py\").exists() and (\n root / \"repopost\" / \"composer.py\"\n ).exists()\n\n def _search_plan(self) -> tuple[str, ...]:\n if self.self_analysis:\n return SEARCH_PLAN\n name = self.settings.project_name\n return (\n f\"what does {name} do and what problem does it solve\",\n \"project overview readme architecture\",\n \"main entry point core logic\",\n \"dependencies libraries technologies\",\n \"tests and how to run the project\",\n f\"{name} features usage\",\n )\n\n def _load_brief(self) -> str:\n if self.self_analysis:\n path = self.settings.repo_root /...",
       "score": 0.021587,
       "query": "what does RepoStory do and what problem does it solve",
       "tool": "search_repo"
     },
     {
       "id": "E2",
-      "chunk_id": "chk_e8a7de33e2036f5b8de7",
-      "path": "repopost/agent.py",
-      "heading": "class RepoStoryAgent",
-      "start_line": 138,
-      "end_line": 158,
-      "excerpt": "mode_label = \"scripted\"\n\n final_critique = self.critic.evaluate(\n post, self.ledger.all(), self.overview, brief=self.brief\n )\n # If the selected draft was scored before the final ledger update, refresh it.\n if not drafts or drafts[-1].text != post:\n drafts.append(\n Draft(\n version=len(drafts) + 1,\n text=post,\n critique=final_critique,\n evidence_ids=self._used_evidence_ids(post),\n strategy=\"final selection\",\n )\n )\n else:\n drafts[-1].critique = final_critique\n\n output_path = self._resolve_output(out_path or \"reports/linkedin_post.md\")\n report_file = self._resolve_output(report_path or \"reports/run_latest.md\")",
-      "score": 0.02125,
+      "chunk_id": "chk_c16b018b6aacd30dc86b",
+      "path": "README.md",
+      "heading": "RepoStory > Generated artefacts",
+      "start_line": 35,
+      "end_line": 47,
+      "excerpt": "## Generated artefacts\n\n| Artefact | Path | What it shows |\n|---|---|---|\n| LinkedIn post | [`reports/linkedin_post.md`](reports/linkedin_post.md) | The final, human-reviewable post |\n| Run report | [`reports/run_latest.md`](reports/run_latest.md) | Tool trace, evidence ledger, score delta |\n| Machine-readable run | [`reports/run_latest.json`](reports/run_latest.json) | Same data as JSON |\n| Social card | [`reports/social_card.svg`](reports/social_card.svg) | A 1200×630 card generated from the run |\n| Evaluation | [`reports/evaluation.md`](reports/evaluation.md) | Retrieval metrics and reflection gain |\n| Ollama-assisted run | [`reports/run_ollama.md`](reports/run_ollama.md) | The same...",
+      "score": 0.020606,
       "query": "what does RepoStory do and what problem does it solve",
       "tool": "search_repo"
     },
     {
       "id": "E3",
-      "chunk_id": "chk_41a126a6bdd8d22554a8",
-      "path": "README.md",
-      "heading": "RepoStory",
-      "start_line": 1,
-      "end_line": 12,
-      "excerpt": "# RepoStory\n\n**A self-reflective repository-to-LinkedIn agent.**\n\nRepoStory reads a code repository, retrieves the evidence that matters, drafts a LinkedIn post about the project, scores that draft against a rubric, and rewrites it until every claim is grounded.\n\nIt is the final capstone of the **AI Academy Engineering Track at Ciklum**. The repository it analyses by default is its own, so the generated post has to survive exactly the same evidence checks that the agent applies to any other project.\n\n> Most portfolio projects describe what they built. This one can explain itself.\n\n---",
-      "score": 0.020299,
+      "chunk_id": "chk_7bf769074cd8a9b80de2",
+      "path": "repopost/critic.py",
+      "heading": "class Critic",
+      "start_line": 232,
+      "end_line": 247,
+      "excerpt": "message=\"The post does not explain why the project matters.\",\n fix=\"Add the motivation or the problem the project addresses.\",\n )\n )\n scores[\"relevance\"] = min(20, relevance)\n if scores[\"relevance\"] >= 14:\n strengths.append(\"Explains the project and why it matters.\")\n\n # ------------------------------------------------------- completeness\n completeness = 0\n if self.self_analysis:\n what = any(term in lower for term in (\"agent\", \"repo\", \"linkedin\", \"post\", \"draft\", \"reflect\"))\n how = any(\n term in lower\n for term in (\"retrieval\", \"rag\", \"bm25\", \"embedding\", \"tool\", \"python\", \"pipeline\", \"critic\", \"rubric\")\n )",
+      "score": 0.020328,
       "query": "what does RepoStory do and what problem does it solve",
       "tool": "search_repo"
     },
     {
       "id": "E4",
-      "chunk_id": "chk_cdb2746d6ece6a2f67f4",
+      "chunk_id": "chk_839097bf6f1c010bdc66",
       "path": "repopost/agent.py",
       "heading": "class RepoStoryAgent",
-      "start_line": 351,
-      "end_line": 368,
-      "excerpt": "if not isinstance(args, dict):\n args = {}\n if action == \"finish\":\n post = clean_llm_post(str(args.get(\"post\") or \"\"))\n if post:\n notes.append(f\"Finished at step {step + 1}: {truncate(thought, 160)}\")\n break\n conversation += \"\\n\\nSYSTEM: finish requires a non-empty 'post' argument.\"\n continue\n if action not in self.tools.names():\n conversation += (\n f\"\\n\\nASSISTANT:\\n{response.text}\\n\\n\"\n f\"SYSTEM: Unknown action '{action}'. Available: {', '.join(self.tools.names())}.\"\n )\n continue\n result = self.tools.call(action, args)\n observation = json.dumps(result.data, ensure_ascii=False)\n conversation += (",
-      "score": 0.01863,
+      "start_line": 152,
+      "end_line": 172,
+      "excerpt": "mode_label = \"scripted\"\n\n final_critique = self.critic.evaluate(\n post, self.ledger.all(), self.overview, brief=self.brief\n )\n # If the selected draft was scored before the final ledger update, refresh it.\n if not drafts or drafts[-1].text != post:\n drafts.append(\n Draft(\n version=len(drafts) + 1,\n text=post,\n critique=final_critique,\n evidence_ids=self._used_evidence_ids(post),\n strategy=\"final selection\",\n )\n )\n else:\n drafts[-1].critique = final_critique\n\n output_path = self._resolve_output(out_path or \"reports/linkedin_post.md\")\n report_file = self._resolve_output(report_path or \"reports/run_latest.md\")",
+      "score": 0.020299,
       "query": "what does RepoStory do and what problem does it solve",
       "tool": "search_repo"
     },
     {
       "id": "E5",
-      "chunk_id": "chk_219a1d839451e0293343",
-      "path": "DEMO.md",
-      "heading": "Demo guide > The 3-minute script > 0:00–0:25 — The problem",
-      "start_line": 24,
-      "end_line": 29,
-      "excerpt": "### 0:00–0:25 — The problem\n\n> \"Most engineers can build a project but struggle to explain it. The usual advice is 'write a better post'. RepoStory treats the post as an evidence problem instead: every claim has to be traceable to the repository.\"\n\nShow the repository root and `README.md`.",
-      "score": 0.018361,
+      "chunk_id": "chk_41a126a6bdd8d22554a8",
+      "path": "README.md",
+      "heading": "RepoStory",
+      "start_line": 1,
+      "end_line": 10,
+      "excerpt": "# RepoStory\n\n**A self-reflective repository-to-LinkedIn agent.**\n\nRepoStory reads a code repository, retrieves the evidence that matters, drafts a LinkedIn post about the project, scores that draft against a rubric, and rewrites it until every claim is grounded.\n\n> Most portfolio projects describe what they built. This one can explain itself.\n\n---",
+      "score": 0.019429,
       "query": "what does RepoStory do and what problem does it solve",
       "tool": "search_repo"
     },
@@ -780,36 +788,36 @@
     },
     {
       "id": "E8",
-      "chunk_id": "chk_a1104eb2e8e55fd7f304",
-      "path": "corpus/context/ai_academy_ciklum.md",
-      "heading": "AI Academy Engineering Track at Ciklum — capstone context > The programme",
-      "start_line": 13,
-      "end_line": 17,
-      "excerpt": "- evaluation that measures accuracy, relevance and clarity;\n- a demo video and a public GitHub repository with a README and an `architecture.mmd` file.\n\nThe brief's example is a LinkedIn agent that writes a post explaining what the agent does, how it was built, and its context as part of the AI Academy @ Ciklum. That example is a communication layer on top of the engineering work, not a replacement for it.",
-      "score": 0.023492,
-      "query": "repository indexing chunking structure aware context headers",
-      "tool": "search_repo"
-    },
-    {
-      "id": "E9",
-      "chunk_id": "chk_7184e7dc83438127cdea",
-      "path": "corpus/context/ai_academy_ciklum.md",
-      "heading": "AI Academy Engineering Track at Ciklum — capstone context > Deliverables",
-      "start_line": 38,
-      "end_line": 44,
-      "excerpt": "## Deliverables\n\n- Public GitHub repository with source code, README and `architecture.mmd`.\n- A generated LinkedIn post explaining what the agent does, how it was built, and its AI Academy @ Ciklum context.\n- A run report with the tool trace, evidence ledger and before/after scores.\n- An evaluation report with retrieval metrics and the reflection gain.\n- A demo script for a short screen recording.",
-      "score": 0.023125,
-      "query": "repository indexing chunking structure aware context headers",
-      "tool": "search_repo"
-    },
-    {
-      "id": "E10",
       "chunk_id": "chk_5e8508c9696f4244803d",
       "path": "corpus/context/ai_academy_ciklum.md",
       "heading": "AI Academy Engineering Track at Ciklum — capstone context",
       "start_line": 1,
       "end_line": 2,
       "excerpt": "# AI Academy Engineering Track at Ciklum — capstone context",
+      "score": 0.023492,
+      "query": "repository indexing chunking structure aware context headers",
+      "tool": "search_repo"
+    },
+    {
+      "id": "E9",
+      "chunk_id": "chk_a1104eb2e8e55fd7f304",
+      "path": "corpus/context/ai_academy_ciklum.md",
+      "heading": "AI Academy Engineering Track at Ciklum — capstone context > The programme",
+      "start_line": 13,
+      "end_line": 17,
+      "excerpt": "- evaluation that measures accuracy, relevance and clarity;\n- a demo video and a public GitHub repository with a README and an `architecture.mmd` file.\n\nThe brief's example is a LinkedIn agent that writes a post explaining what the agent does, how it was built, and its context as part of the AI Academy @ Ciklum. That example is a communication layer on top of the engineering work, not a replacement for it.",
+      "score": 0.023125,
+      "query": "repository indexing chunking structure aware context headers",
+      "tool": "search_repo"
+    },
+    {
+      "id": "E10",
+      "chunk_id": "chk_7184e7dc83438127cdea",
+      "path": "corpus/context/ai_academy_ciklum.md",
+      "heading": "AI Academy Engineering Track at Ciklum — capstone context > Deliverables",
+      "start_line": 38,
+      "end_line": 44,
+      "excerpt": "## Deliverables\n\n- Public GitHub repository with source code, README and `architecture.mmd`.\n- A generated LinkedIn post explaining what the agent does, how it was built, and its AI Academy @ Ciklum context.\n- A run report with the tool trace, evidence ledger and before/after scores.\n- An evaluation report with retrieval metrics and the reflection gain.\n- A demo script for a short screen recording.",
       "score": 0.022769,
       "query": "repository indexing chunking structure aware context headers",
       "tool": "search_repo"
@@ -882,7 +890,7 @@
       "start_line": 49,
       "end_line": 52,
       "excerpt": "### Tool-Calling Mechanisms\n\nAllow it to take actions or run tools based on reasoning.",
-      "score": 0.018507,
+      "score": 0.018235,
       "query": "tool registry actions plan act observe reflect",
       "tool": "search_repo"
     },
@@ -900,35 +908,35 @@
     },
     {
       "id": "E18",
-      "chunk_id": "chk_d467dd5f43f492a7b842",
-      "path": "repopost/tools.py",
-      "heading": "class ToolRegistry",
-      "start_line": 336,
-      "end_line": 356,
-      "excerpt": ")\n )\n if ctx.llm is not None:\n self._register(\n Tool(\n name=\"polish_post\",\n description=\"Use the configured LLM to improve the voice of a grounded draft without changing its facts.\",\n parameters={\n \"type\": \"object\",\n \"properties\": {\n \"text\": {\"type\": \"string\"},\n \"angle\": {\"type\": \"string\", \"default\": \"technical\"},\n },\n \"required\": [\"text\"],\n },\n handler=self._polish_post,\n )\n )\n self._register(\n Tool(\n name=\"llm_revise_post\",",
-      "score": 0.016757,
-      "query": "tool registry actions plan act observe reflect",
-      "tool": "search_repo"
-    },
-    {
-      "id": "E19",
       "chunk_id": "chk_da8732e6423126744c44",
       "path": "repopost/tools.py",
       "heading": "class ToolRegistry",
       "start_line": 169,
       "end_line": 190,
       "excerpt": "result = ToolResult(False, {\"error\": str(exc)}, f\"{name} failed: {exc}\")\n latency = int((time.perf_counter() - started) * 1000)\n self.calls.append(\n ToolCall(\n step=len(self.calls) + 1,\n tool=name,\n args=args,\n ok=result.ok,\n summary=result.summary,\n latency_ms=latency,\n evidence_ids=result.evidence_ids,\n observation=_observation_for(result),\n )\n )\n return result\n\n # -------------------------------------------------------------- handlers\n def _register_defaults(self) -> None:\n ctx = self.context\n self._register(\n Tool(\n name=\"repo_overview\",",
+      "score": 0.016757,
+      "query": "tool registry actions plan act observe reflect",
+      "tool": "search_repo"
+    },
+    {
+      "id": "E19",
+      "chunk_id": "chk_cbdc44e3c5d634f14bd8",
+      "path": "repopost/tools.py",
+      "heading": "class ToolRegistry",
+      "start_line": 148,
+      "end_line": 169,
+      "excerpt": "def call(self, name: str, args: dict[str, Any] | None = None) -> ToolResult:\n args = args or {}\n tool = self._tools.get(name)\n if tool is None:\n result = ToolResult(False, {\"error\": f\"Unknown tool '{name}'\"}, f\"Unknown tool '{name}'\")\n self.calls.append(\n ToolCall(\n step=len(self.calls) + 1,\n tool=name,\n args=args,\n ok=False,\n summary=result.summary,\n latency_ms=0,\n )\n )\n return result\n started = time.perf_counter()\n try:\n result = tool.handler(args)\n except Exception as exc: # a tool failure should be observable, not fatal\n result = ToolResult(False, {\"error\": str(exc)}, f\"{name} failed: {exc}\")",
       "score": 0.016533,
       "query": "tool registry actions plan act observe reflect",
       "tool": "search_repo"
     },
     {
       "id": "E20",
-      "chunk_id": "chk_1fe2a2da34b8d0a5a482",
+      "chunk_id": "chk_3ac1b1afe0b289023418",
       "path": "README.md",
       "heading": "RepoStory > What the agent does",
-      "start_line": 33,
-      "end_line": 36,
+      "start_line": 31,
+      "end_line": 34,
       "excerpt": "6. **Report** — writes the post, a full tool trace, the evidence ledger, a social card and an evaluation report.\n\nThe loop is **plan → act → observe → reflect**. Every tool call is recorded with its arguments, observation, evidence IDs and latency.",
       "score": 0.016393,
       "query": "tool registry actions plan act observe reflect",
@@ -960,30 +968,6 @@
     },
     {
       "id": "E23",
-      "chunk_id": "chk_913210e4ec1c3c1f130f",
-      "path": "repopost/critic.py",
-      "heading": "class Critic",
-      "start_line": 362,
-      "end_line": 383,
-      "excerpt": "if any(\n term in last_paragraph\n for term in (\n \"?\", \"feedback\", \"thoughts\", \"comment\", \"connect\", \"compare notes\",\n \"reach out\", \"get in touch\", \"let me know\", \"happy to\", \"would love\",\n )\n ):\n format_score += 2\n else:\n issues.append(\n CritiqueIssue(\n code=\"missing_cta\",\n dimension=\"format\",\n severity=\"low\",\n message=\"The post does not end with a call to action.\",\n fix=\"Invite feedback or questions in the final line.\",\n )\n )\n scores[\"format\"] = min(10, format_score)\n if scores[\"format\"] >= 8:\n strengths.append(\"LinkedIn-ready length, hashtags and closing prompt.\")",
-      "score": 0.016716,
-      "query": "critic rubric self reflection revision",
-      "tool": "search_repo"
-    },
-    {
-      "id": "E24",
-      "chunk_id": "chk_d28e4bff225fb7d0dd41",
-      "path": "tests/test_composer.py",
-      "heading": "class ComposerTests",
-      "start_line": 12,
-      "end_line": 32,
-      "excerpt": "class ComposerTests(unittest.TestCase):\n def setUp(self) -> None:\n self.settings = make_settings()\n self.composer = Composer(self.settings)\n self.critic = Critic(self.settings)\n self.evidence = context_evidence()\n self.overview = make_overview()\n\n def test_first_draft_is_grounded_but_incomplete(self) -> None:\n text, used = self.composer.compose(\n self.overview, self.evidence, angle=\"technical\", include_context=False\n )\n self.assertIn(\"RepoStory\", text)\n self.assertIn(\"BM25\", text)\n self.assertTrue(used)\n critique = self.critic.evaluate(text, self.evidence, self.overview)\n codes = {issue.code for issue in critique.issues}\n self.assertIn(\"missing_ai_academy\", codes)\n self.assertNotIn(\"AI...",
-      "score": 0.016471,
-      "query": "critic rubric self reflection revision",
-      "tool": "search_repo"
-    },
-    {
-      "id": "E25",
       "chunk_id": "chk_49741eb9b5dcfd37b53d",
       "path": "architecture.mmd",
       "heading": "architecture",
@@ -991,6 +975,30 @@
       "end_line": 36,
       "excerpt": "LEDGER[(\"Evidence ledger<br/>stable E1..En IDs\")]\n DRAFT[\"Composer<br/>grounded draft v1\"]\n CRITIC[\"Critic<br/>100-point rubric\"]\n REVISE[\"Composer<br/>targeted revision\"]\n TOOLS --> LEDGER\n LEDGER --> DRAFT\n DRAFT --> CRITIC\n CRITIC -->|\"issues remain\"| REVISE\n REVISE --> CRITIC\n CRITIC -->|\"score ≥ pass_score\"| SELECT[\"Select best draft\"]\n end\n\n TOOLS --> LEDGER\n DRAFT --> TOOLS\n CRITIC --> TOOLS\n REVISE --> TOOLS\n\n SELECT --> POST[\"reports/linkedin_post.md\"]\n SELECT --> REPORT[\"reports/run_latest.md<br/>tool trace · evidence ledger · score delta\"]\n SELECT --> CARD[\"reports/social_card.svg\"]\n\n subgraph EVAL[\"Evaluation harness\"]\n RET[\"14 labelled retrieval queries\"] --> METRICS[\"Hit@1...",
       "score": 0.016393,
+      "query": "critic rubric self reflection revision",
+      "tool": "search_repo"
+    },
+    {
+      "id": "E24",
+      "chunk_id": "chk_7418b6a6211b37333078",
+      "path": "README.md",
+      "heading": "RepoStory > Architecture",
+      "start_line": 48,
+      "end_line": 71,
+      "excerpt": "## Architecture\n\nThe full Mermaid source is in [`architecture.mmd`](architecture.mmd).\n\n```mermaid\nflowchart LR\n REPO[\"Repository\"] --> SCAN[\"Scan + redact\"]\n SCAN --> CHUNK[\"Structure-aware chunking\"]\n CHUNK --> BM25[\"BM25\"]\n CHUNK --> DENSE[\"BGE-small dense index<br/>(optional)\"]\n BM25 --> RRF[\"Reciprocal rank fusion\"]\n DENSE --> RRF\n RRF --> LEDGER[(\"Evidence ledger<br/>E1..En\")]\n LEDGER --> DRAFT[\"Grounded draft\"]\n DRAFT --> CRITIC[\"Critic<br/>100-point rubric\"]\n CRITIC -->|issues| REVISE[\"Targeted revision\"]\n REVISE --> CRITIC\n CRITIC -->|pass| POST[\"LinkedIn post + run report\"]\n LLM[\"Optional LLM<br/>Ollama / OpenAI\"] -.->|voice only| DRAFT\n POST --> HUMAN[\"Human...",
+      "score": 0.016129,
+      "query": "critic rubric self reflection revision",
+      "tool": "search_repo"
+    },
+    {
+      "id": "E25",
+      "chunk_id": "chk_d28e4bff225fb7d0dd41",
+      "path": "tests/test_composer.py",
+      "heading": "class ComposerTests",
+      "start_line": 12,
+      "end_line": 32,
+      "excerpt": "class ComposerTests(unittest.TestCase):\n def setUp(self) -> None:\n self.settings = make_settings()\n self.composer = Composer(self.settings)\n self.critic = Critic(self.settings)\n self.evidence = context_evidence()\n self.overview = make_overview()\n\n def test_first_draft_is_grounded_but_incomplete(self) -> None:\n text, used = self.composer.compose(\n self.overview, self.evidence, angle=\"technical\", include_context=False\n )\n self.assertIn(\"RepoStory\", text)\n self.assertIn(\"BM25\", text)\n self.assertTrue(used)\n critique = self.critic.evaluate(text, self.evidence, self.overview)\n codes = {issue.code for issue in critique.issues}\n self.assertIn(\"missing_ai_academy\", codes)\n self.assertNotIn(\"AI...",
+      "score": 0.016,
       "query": "critic rubric self reflection revision",
       "tool": "search_repo"
     },
@@ -1020,12 +1028,12 @@
     },
     {
       "id": "E28",
-      "chunk_id": "chk_1ff90456e46854991d4f",
-      "path": "repopost/evaluation.py",
-      "heading": "def render_evaluation_markdown",
-      "start_line": 220,
-      "end_line": 238,
-      "excerpt": "f\"{row['matched_path'] or '—'} |\"\n )\n lines.append(\"\")\n lines.append(\"| Metric | Value |\")\n lines.append(\"|---|---|\")\n lines.append(f\"| Hit@1 | {retrieval['hit@1']:.0%} |\")\n lines.append(f\"| Hit@3 | {retrieval['hit@3']:.0%} |\")\n lines.append(f\"| Hit@5 | {retrieval['hit@5']:.0%} |\")\n lines.append(f\"| MRR | {retrieval['mrr']:.3f} |\")\n lines.append(\"\")\n\n lines.append(\"## Post quality and reflection gain\")\n lines.append(\"\")\n lines.append(\"| Angle | First draft | Final post | Delta | Issues before → after | Evidence coverage |\")\n lines.append(\"|---|---|---|---|---|---|\")\n for row in reflected[\"rows\"]:\n lines.append(\n f\"| {row['angle']} | {row['first_score']}/100 | {row['final_score']}/100 |...",
+      "chunk_id": "chk_85ee69166689681f56bf",
+      "path": "corpus/context/module4_notes.md",
+      "heading": "Module 4 lecture notes — RAG foundations applied in RepoStory > How RepoStory applies the notes",
+      "start_line": 49,
+      "end_line": 57,
+      "excerpt": "## How RepoStory applies the notes\n\n- **Structure-aware chunking** instead of fixed windows: Markdown headings and Python AST nodes keep code and prose coherent.\n- **Contextual headers** on every chunk: path, kind and heading travel with the text.\n- **Hybrid retrieval**: BM25 plus optional BGE embeddings, fused with reciprocal rank fusion.\n- **Metadata filters**: the agent can restrict retrieval to context, code, docs or tests.\n- **Evaluation first**: retrieval hit rates and a post rubric are measured separately.\n- **Grounding over fluency**: a deterministic critic checks numbers, technologies and file paths against the evidence ledger.\n- **Human review**: the agent drafts and critiques...",
       "score": 0.017231,
       "query": "evaluation retrieval hit rate rubric delta",
       "tool": "search_repo"
@@ -1118,23 +1126,23 @@
       "Python": 25,
       "PowerShell": 1
     },
-    "loc": 6554,
-    "code_loc": 5707,
+    "loc": 7156,
+    "code_loc": 6306,
     "top_dirs": [
       {
         "name": "repopost",
         "files": 14,
-        "loc": 4700
+        "loc": 5219
       },
       {
         "name": "(root)",
         "files": 11,
-        "loc": 892
+        "loc": 910
       },
       {
         "name": "tests",
         "files": 9,
-        "loc": 629
+        "loc": 694
       },
       {
         "name": "corpus",
@@ -1166,9 +1174,21 @@
       "available": true,
       "branch": "main",
       "remote": "git@github.com:imfaber/repostory.git",
-      "commit_count": 1,
-      "dirty_files": 1,
+      "commit_count": 3,
+      "dirty_files": 10,
       "recent_commits": [
+        {
+          "hash": "a82b974",
+          "author": "Fabrizio Meinero",
+          "date": "2026-12-04",
+          "subject": "Analyse the repository passed to --repo"
+        },
+        {
+          "hash": "3fcd561",
+          "author": "Fabrizio Meinero",
+          "date": "2026-12-04",
+          "subject": "Sanitize local paths in reports and demo docs"
+        },
         {
           "hash": "3197ca5",
           "author": "Fabrizio Meinero",
@@ -1179,19 +1199,19 @@
     },
     "secret_findings": 3,
     "skipped": {},
-    "chunks_indexed": 412,
+    "chunks_indexed": 446,
     "tools_available": 11,
     "retrieval_mode": "bm25",
-    "retrieval_hit1": 0.643,
+    "retrieval_hit1": 0.571,
     "retrieval_hit3": 1.0,
     "retrieval_hit5": 1.0,
-    "retrieval_mrr": 0.798,
+    "retrieval_mrr": 0.762,
     "retrieval_cases": 14
   },
   "output_path": ".\\reports\\linkedin_post.md",
   "report_path": ".\\reports\\run_latest.md",
-  "started_at": "2026-12-04T16:09:56+00:00",
-  "duration_s": 0.04,
+  "started_at": "2026-12-04T17:14:54+00:00",
+  "duration_s": 0.03,
   "mode": "scripted",
   "notes": [
     "LLM disabled; using the deterministic composer."

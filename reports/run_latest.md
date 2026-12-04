@@ -10,10 +10,10 @@
 | Mode | `scripted` |
 | Provider | `deterministic (no LLM)` |
 | Retrieval | `bm25` (requested `bm25`) |
-| Chunks | 412 |
+| Chunks | 446 |
 | Tools | 11 |
-| Started | 2026-12-04T16:09:56+00:00 |
-| Duration | 0.04s |
+| Started | 2026-12-04T17:14:54+00:00 |
+| Duration | 0.03s |
 
 ## Final post
 
@@ -26,7 +26,7 @@ This is the final capstone of the AI Academy Engineering Track at Ciklum. It bui
 
 Under the hood, the pipeline has four stages. A structure-aware index splits Markdown by heading and Python by AST node, then stores the path, line range and heading with every chunk. A hybrid BM25 + embedding retrieval layer fuses keyword and vector candidates with reciprocal rank fusion. A tool registry gives the agent repository stats, file inspection, code search, context lookup, drafting, scoring and saving. The loop is plan, act, observe, reflect.
 
-On this repository, the index covers 39 files and 412 chunks across 25 Python files (5,707 lines of code and tests). The agent exposes 11 tools and a 100-point rubric. The evaluation measures retrieval hit@3 and the rubric delta between the first draft and the final post; on 14 labelled queries, hit@1 is 64% and hit@3 is 100%, so "it looks good" is not the success criterion.
+On this repository, the index covers 39 files and 446 chunks across 25 Python files (6,306 lines of code and tests). The agent exposes 11 tools and a 100-point rubric. The evaluation measures retrieval hit@3 and the rubric delta between the first draft and the final post; on 14 labelled queries, hit@1 is 57% and hit@3 is 100%, so "it looks good" is not the success criterion.
 
 The main lesson: fluent prose is cheap; traceable prose is the hard part. A rubric makes self-review concrete, and retrieval evaluation separates a bad answer from bad evidence. The agent still needs a human before anything is published, but the reasoning is inspectable.
 
@@ -75,18 +75,18 @@ No rubric issues remain.
 
 | # | Tool | Arguments | Observation | Evidence | Latency |
 |---|---|---|---|---|---|
-| 1 | `repo_overview` | `{}` | 39 files, 6554 lines (5707 code/test), 412 chunks, 2 dependencies | — | 0 ms |
+| 1 | `repo_overview` | `{}` | 39 files, 7156 lines (6306 code/test), 446 chunks, 2 dependencies | — | 0 ms |
 | 2 | `search_repo` | `{"k": 5, "query": "what does RepoStory do and what problem does it solve"}` | 5 hit(s) for 'what does RepoStory do and what problem does it solve' | E1, E2, E3, E4, E5 | 1 ms |
-| 3 | `search_repo` | `{"k": 5, "query": "repository indexing chunking structure aware context headers"}` | 5 hit(s) for 'repository indexing chunking structure aware context headers' | E6, E7, E8, E9, E10 | 2 ms |
-| 4 | `search_repo` | `{"k": 5, "query": "hybrid retrieval BM25 embeddings reciprocal rank fusion"}` | 5 hit(s) for 'hybrid retrieval BM25 embeddings reciprocal rank fusion' | E11, E12, E13, E14, E15 | 2 ms |
+| 3 | `search_repo` | `{"k": 5, "query": "repository indexing chunking structure aware context headers"}` | 5 hit(s) for 'repository indexing chunking structure aware context headers' | E6, E7, E8, E9, E10 | 1 ms |
+| 4 | `search_repo` | `{"k": 5, "query": "hybrid retrieval BM25 embeddings reciprocal rank fusion"}` | 5 hit(s) for 'hybrid retrieval BM25 embeddings reciprocal rank fusion' | E11, E12, E13, E14, E15 | 1 ms |
 | 5 | `search_repo` | `{"k": 5, "query": "tool registry actions plan act observe reflect"}` | 5 hit(s) for 'tool registry actions plan act observe reflect' | E16, E17, E18, E19, E20 | 1 ms |
-| 6 | `search_repo` | `{"k": 5, "query": "critic rubric self reflection revision"}` | 5 hit(s) for 'critic rubric self reflection revision' | E21, E22, E23, E24, E25 | 1 ms |
+| 6 | `search_repo` | `{"k": 5, "query": "critic rubric self reflection revision"}` | 5 hit(s) for 'critic rubric self reflection revision' | E21, E22, E23, E24, E25 | 0 ms |
 | 7 | `search_repo` | `{"k": 5, "query": "evaluation retrieval hit rate rubric delta"}` | 5 hit(s) for 'evaluation retrieval hit rate rubric delta' | E26, E27, E15, E6, E28 | 1 ms |
-| 8 | `knowledge_lookup` | `{"k": 5, "query": "AI Academy Ciklum capstone final project context"}` | 5 context hit(s) for 'AI Academy Ciklum capstone final project context' | E10, E7, E29, E30, E8 | 0 ms |
-| 9 | `knowledge_lookup` | `{"k": 5, "query": "Module 4 RAG chatbot predecessor lecture slides chunks BGE ChromaDB"}` | 5 context hit(s) for 'Module 4 RAG chatbot predecessor lecture slides chunks BGE ChromaDB' | E31, E11, E32, E33, E34 | 0 ms |
-| 10 | `git_history` | `{}` | 1 commits on 'main' (1 dirty files) | — | 0 ms |
-| 11 | `draft_post` | `{"angle": "technical", "include_context": false}` | Drafted 1475 chars using 25 evidence item(s) | E1, E3, E6, E7, E8, E9, E10, E11, E12, E13, E14, E15, E20, E22, E24, E25, E26, E27, E28, E29, E30, E31, E32, E33, E34 | 2 ms |
-| 12 | `revise_post` | `{"angle": "technical", "text": "Most portfolio projects describe what they built. This one can explain itself.\n\nRepoStory is a self-reflective repository analyst. It scans a c...` | Revised 69 -> 100/100 (6 -> 0 issues) | E1, E3, E6, E7, E8, E9, E10, E11, E12, E13, E14, E15, E20, E22, E24, E25, E26, E27, E28, E29, E30, E31, E32, E33, E34 | 7 ms |
+| 8 | `knowledge_lookup` | `{"k": 5, "query": "AI Academy Ciklum capstone final project context"}` | 5 context hit(s) for 'AI Academy Ciklum capstone final project context' | E8, E7, E29, E30, E9 | 0 ms |
+| 9 | `knowledge_lookup` | `{"k": 5, "query": "Module 4 RAG chatbot predecessor lecture slides chunks BGE ChromaDB"}` | 5 context hit(s) for 'Module 4 RAG chatbot predecessor lecture slides chunks BGE ChromaDB' | E31, E11, E32, E33, E34 | 1 ms |
+| 10 | `git_history` | `{}` | 3 commits on 'main' (10 dirty files) | — | 0 ms |
+| 11 | `draft_post` | `{"angle": "technical", "include_context": false}` | Drafted 1475 chars using 27 evidence item(s) | E2, E3, E5, E6, E7, E8, E9, E10, E11, E12, E13, E14, E15, E20, E22, E23, E24, E25, E26, E27, E28, E29, E30, E31, E32, E33, E34 | 3 ms |
+| 12 | `revise_post` | `{"angle": "technical", "text": "Most portfolio projects describe what they built. This one can explain itself.\n\nRepoStory is a self-reflective repository analyst. It scans a c...` | Revised 69 -> 100/100 (6 -> 0 issues) | E2, E3, E5, E6, E7, E8, E9, E10, E11, E12, E13, E14, E15, E20, E22, E23, E24, E25, E26, E27, E28, E29, E30, E31, E32, E33, E34 | 6 ms |
 
 ## Evidence ledger
 
@@ -94,16 +94,16 @@ The critic checks the post's numbers, technologies and file paths against these 
 
 | ID | Source | Heading | Retrieved by |
 |---|---|---|---|
-| E1 | `README.md:37-49` | RepoStory > Generated artefacts | what does RepoStory do and what problem does it solve |
-| E2 | `repopost/agent.py:138-158` | class RepoStoryAgent | what does RepoStory do and what problem does it solve |
-| E3 | `README.md:1-12` | RepoStory | what does RepoStory do and what problem does it solve |
-| E4 | `repopost/agent.py:351-368` | class RepoStoryAgent | what does RepoStory do and what problem does it solve |
-| E5 | `DEMO.md:24-29` | Demo guide > The 3-minute script > 0:00–0:25 — The problem | what does RepoStory do and what problem does it solve |
+| E1 | `repopost/agent.py:481-504` | class RepoStoryAgent | what does RepoStory do and what problem does it solve |
+| E2 | `README.md:35-47` | RepoStory > Generated artefacts | what does RepoStory do and what problem does it solve |
+| E3 | `repopost/critic.py:232-247` | class Critic | what does RepoStory do and what problem does it solve |
+| E4 | `repopost/agent.py:152-172` | class RepoStoryAgent | what does RepoStory do and what problem does it solve |
+| E5 | `README.md:1-10` | RepoStory | what does RepoStory do and what problem does it solve |
 | E6 | `corpus/context/ai_academy_ciklum.md:34-37` | AI Academy Engineering Track at Ciklum — capstone context > The build in one paragraph | repository indexing chunking structure aware context headers |
 | E7 | `corpus/context/ai_academy_ciklum.md:18-23` | AI Academy Engineering Track at Ciklum — capstone context > What this capstone is | repository indexing chunking structure aware context headers |
-| E8 | `corpus/context/ai_academy_ciklum.md:13-17` | AI Academy Engineering Track at Ciklum — capstone context > The programme | repository indexing chunking structure aware context headers |
-| E9 | `corpus/context/ai_academy_ciklum.md:38-44` | AI Academy Engineering Track at Ciklum — capstone context > Deliverables | repository indexing chunking structure aware context headers |
-| E10 | `corpus/context/ai_academy_ciklum.md:1-2` | AI Academy Engineering Track at Ciklum — capstone context | repository indexing chunking structure aware context headers |
+| E8 | `corpus/context/ai_academy_ciklum.md:1-2` | AI Academy Engineering Track at Ciklum — capstone context | repository indexing chunking structure aware context headers |
+| E9 | `corpus/context/ai_academy_ciklum.md:13-17` | AI Academy Engineering Track at Ciklum — capstone context > The programme | repository indexing chunking structure aware context headers |
+| E10 | `corpus/context/ai_academy_ciklum.md:38-44` | AI Academy Engineering Track at Ciklum — capstone context > Deliverables | repository indexing chunking structure aware context headers |
 | E11 | `corpus/context/predecessor_rag_chatbot.md:20-29` | Predecessor project — the Module 4 RAG chatbot > Retrieval and generation | hybrid retrieval BM25 embeddings reciprocal rank fusion |
 | E12 | `repopost/retrieval.py:186-209` | class DenseIndex | hybrid retrieval BM25 embeddings reciprocal rank fusion |
 | E13 | `repopost/retrieval.py:1-27` | module header | hybrid retrieval BM25 embeddings reciprocal rank fusion |
@@ -111,17 +111,17 @@ The critic checks the post's numbers, technologies and file paths against these 
 | E15 | `corpus/context/module4_notes.md:13-18` | Module 4 lecture notes — RAG foundations applied in RepoStory > RAG Intro | hybrid retrieval BM25 embeddings reciprocal rank fusion |
 | E16 | `AI-Agentic-System-Final-Assignment.md:49-52` | AI-Agentic System — Final Assignment (AI Academy Engineering Track) > 📘 What to Do > Tool-Calling Mechanisms | tool registry actions plan act observe reflect |
 | E17 | `repopost/tools.py:122-149` | class ToolRegistry | tool registry actions plan act observe reflect |
-| E18 | `repopost/tools.py:336-356` | class ToolRegistry | tool registry actions plan act observe reflect |
-| E19 | `repopost/tools.py:169-190` | class ToolRegistry | tool registry actions plan act observe reflect |
-| E20 | `README.md:33-36` | RepoStory > What the agent does | tool registry actions plan act observe reflect |
+| E18 | `repopost/tools.py:169-190` | class ToolRegistry | tool registry actions plan act observe reflect |
+| E19 | `repopost/tools.py:148-169` | class ToolRegistry | tool registry actions plan act observe reflect |
+| E20 | `README.md:31-34` | RepoStory > What the agent does | tool registry actions plan act observe reflect |
 | E21 | `tests/test_composer.py:1-11` | module header | critic rubric self reflection revision |
 | E22 | `tests/test_composer.py:30-48` | class ComposerTests | critic rubric self reflection revision |
-| E23 | `repopost/critic.py:362-383` | class Critic | critic rubric self reflection revision |
-| E24 | `tests/test_composer.py:12-32` | class ComposerTests | critic rubric self reflection revision |
-| E25 | `architecture.mmd:14-36` | architecture | critic rubric self reflection revision |
+| E23 | `architecture.mmd:14-36` | architecture | critic rubric self reflection revision |
+| E24 | `README.md:48-71` | RepoStory > Architecture | critic rubric self reflection revision |
+| E25 | `tests/test_composer.py:12-32` | class ComposerTests | critic rubric self reflection revision |
 | E26 | `corpus/context/module4_notes.md:29-36` | Module 4 lecture notes — RAG foundations applied in RepoStory > Productized & Enterprise RAG | evaluation retrieval hit rate rubric delta |
 | E27 | `corpus/context/predecessor_rag_chatbot.md:50-61` | Predecessor project — the Module 4 RAG chatbot > What the capstone adds | evaluation retrieval hit rate rubric delta |
-| E28 | `repopost/evaluation.py:220-238` | def render_evaluation_markdown | evaluation retrieval hit rate rubric delta |
+| E28 | `corpus/context/module4_notes.md:49-57` | Module 4 lecture notes — RAG foundations applied in RepoStory > How RepoStory applies the notes | evaluation retrieval hit rate rubric delta |
 | E29 | `corpus/context/ai_academy_ciklum.md:30-33` | AI Academy Engineering Track at Ciklum — capstone context > Ciklum context | AI Academy Ciklum capstone final project context |
 | E30 | `corpus/context/ai_academy_ciklum.md:3-13` | AI Academy Engineering Track at Ciklum — capstone context > The programme | AI Academy Ciklum capstone final project context |
 | E31 | `corpus/context/predecessor_rag_chatbot.md:7-10` | Predecessor project — the Module 4 RAG chatbot > What it does | Module 4 RAG chatbot predecessor lecture slides chunks BGE ChromaDB |
@@ -134,20 +134,20 @@ The critic checks the post's numbers, technologies and file paths against these 
 | Metric | Value |
 |---|---|
 | Files indexed | 39 |
-| Lines (all) | 6,554 |
-| Lines (code + tests) | 5,707 |
-| Chunks | 412 |
+| Lines (all) | 7,156 |
+| Lines (code + tests) | 6,306 |
+| Chunks | 446 |
 | Languages | Python: 25, PowerShell: 1 |
 | Kinds | code: 17, config: 3, context: 3, docs: 5, other: 2, test: 9 |
 | Dependencies | sentence-transformers, openai |
 | Entrypoints | `agent.py`, `evaluate.py`, `repopost/agent.py`, `repopost/corpus.py` |
-| Git | 1 commits on `main` |
+| Git | 3 commits on `main` |
 
 | Top directory | Files | Lines |
 |---|---|---|
-| `repopost` | 14 | 4,700 |
-| `(root)` | 11 | 892 |
-| `tests` | 9 | 629 |
+| `repopost` | 14 | 5,219 |
+| `(root)` | 11 | 910 |
+| `tests` | 9 | 694 |
 | `corpus` | 3 | 162 |
 | `scripts` | 1 | 90 |
 | `.github` | 1 | 81 |
@@ -156,7 +156,7 @@ The critic checks the post's numbers, technologies and file paths against these 
 
 - Requested mode: `bm25`
 - Effective mode: `bm25`
-- Chunks: 412
+- Chunks: 446
 
 ## Run notes
 
