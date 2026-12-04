@@ -1,0 +1,50 @@
+flowchart TD
+    CLI["agent.py CLI"] --> CFG["Settings + .env"]
+    CFG --> SCAN["RepoScanner<br/>excludes .git, .venv, data/index, secrets"]
+    SCAN --> CHUNK["Structure-aware chunker<br/>Markdown headings · Python AST · line windows"]
+    CHUNK --> INDEX[("Chunk index<br/>path, line range, heading, kind")]
+    INDEX --> BM25["BM25Index<br/>zero-dependency default"]
+    INDEX --> DENSE["DenseIndex<br/>BAAI/bge-small-en-v1.5<br/>optional"]
+    BM25 --> RRF["HybridRetriever<br/>weighted reciprocal rank fusion"]
+    DENSE --> RRF
+    RRF --> TOOLS
+
+    subgraph LOOP["Agent loop: plan → act → observe → reflect"]
+        TOOLS["Tool registry<br/>repo_overview · list_files · read_file<br/>search_repo · knowledge_lookup<br/>git_history · find_pattern"]
+        LEDGER[("Evidence ledger<br/>stable E1..En IDs")]
+        DRAFT["Composer<br/>grounded draft v1"]
+        CRITIC["Critic<br/>100-point rubric"]
+        REVISE["Composer<br/>targeted revision"]
+        TOOLS --> LEDGER
+        LEDGER --> DRAFT
+        DRAFT --> CRITIC
+        CRITIC -->|"issues remain"| REVISE
+        REVISE --> CRITIC
+        CRITIC -->|"score ≥ pass_score"| SELECT["Select best draft"]
+    end
+
+    TOOLS --> LEDGER
+    DRAFT --> TOOLS
+    CRITIC --> TOOLS
+    REVISE --> TOOLS
+
+    SELECT --> POST["reports/linkedin_post.md"]
+    SELECT --> REPORT["reports/run_latest.md<br/>tool trace · evidence ledger · score delta"]
+    SELECT --> CARD["reports/social_card.svg"]
+
+    subgraph EVAL["Evaluation harness"]
+        RET["14 labelled retrieval queries"] --> METRICS["Hit@1 · Hit@3 · Hit@5 · MRR"]
+        ANGLES["technical · learning · launch"] --> DELTA["rubric delta<br/>reflection off vs on"]
+        METRICS --> EVALOUT["reports/evaluation.md"]
+        DELTA --> EVALOUT
+    end
+
+    RRF --> RET
+    CRITIC --> DELTA
+
+    LLM["Optional LLM<br/>Ollama · OpenAI"] -.->|"polish / revise only"| DRAFT
+    LLM -.->|"never owns the facts"| CRITIC
+
+    HUMAN["Human review"] --> PUBLISH["LinkedIn"]
+    POST --> HUMAN
+    EVALOUT --> HUMAN

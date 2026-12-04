@@ -1,0 +1,81 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install optional extras (best effort)
+        run: |
+          python -m pip install --upgrade pip
+          # The core runtime is stdlib-only.  Dense retrieval is optional, and
+          # a failed optional install must not fail the deterministic build.
+          pip install -r requirements-optional.txt || echo "optional extras unavailable"
+
+      - name: Run the test suite
+        run: python -m unittest discover -s tests -v
+
+      - name: Generate the post (deterministic, no model)
+        run: python agent.py --repo . --provider none --retrieval bm25 --quiet
+
+      - name: Evaluate retrieval and reflection
+        run: python evaluate.py --repo . --retrieval bm25 --quiet
+
+      - name: Verify the generated artefacts
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          required = [
+              "reports/linkedin_post.md",
+              "reports/run_latest.md",
+              "reports/run_latest.json",
+              "reports/evaluation.md",
+              "reports/evaluation.json",
+              "reports/social_card.svg",
+          ]
+          missing = [path for path in required if not Path(path).is_file()]
+          if missing:
+              raise SystemExit(f"missing artefacts: {missing}")
+          post = Path("reports/linkedin_post.md").read_text(encoding="utf-8")
+          for needle in ("AI Academy", "Ciklum", "RepoStory"):
+              if needle not in post:
+                  raise SystemExit(f"post is missing required context: {needle}")
+          print("artefacts verified")
+          PY
+
+      - name: Upload the run artefacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: repostory-run-${{ matrix.python-version }}
+          path: |
+            reports/linkedin_post.md
+            reports/run_latest.md
+            reports/run_latest.json
+            reports/evaluation.md
+            reports/evaluation.json
+            reports/social_card.svg
+          if-no-files-found: error

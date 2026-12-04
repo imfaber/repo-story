@@ -1,0 +1,387 @@
+{
+  "retrieval": {
+    "k": 5,
+    "cases": 14,
+    "hit@1": 0.643,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "mrr": 0.798,
+    "rows": [
+      {
+        "query": "how does RepoStory implement BM25 and dense retrieval",
+        "expected_paths": [
+          "repopost/retrieval.py"
+        ],
+        "expected_terms": [
+          "bm25index",
+          "denseindex",
+          "hybridretriever"
+        ],
+        "matched_rank": 3,
+        "matched_path": "repopost/retrieval.py",
+        "top_paths": [
+          "corpus/context/module4_notes.md",
+          "corpus/context/module4_notes.md",
+          "repopost/retrieval.py",
+          "repopost/retrieval.py",
+          "README.md"
+        ]
+      },
+      {
+        "query": "how is the repository split into chunks",
+        "expected_paths": [
+          "repopost/corpus.py"
+        ],
+        "expected_terms": [
+          "structure-aware",
+          "ast.parse",
+          "chunk_file"
+        ],
+        "matched_rank": 1,
+        "matched_path": "repopost/corpus.py",
+        "top_paths": [
+          "repopost/corpus.py",
+          "repopost/corpus.py",
+          "repopost/corpus.py",
+          "tests/test_corpus.py",
+          "repopost/corpus.py"
+        ]
+      },
+      {
+        "query": "how is the post scored against a rubric",
+        "expected_paths": [
+          "repopost/critic.py"
+        ],
+        "expected_terms": [
+          "100-point rubric",
+          "evidence coverage",
+          "unsupported_claim"
+        ],
+        "matched_rank": 1,
+        "matched_path": "repopost/critic.py",
+        "top_paths": [
+          "repopost/critic.py",
+          "repopost/critic.py",
+          "repopost/critic.py",
+          "repopost/critic.py",
+          "tests/test_critic.py"
+        ]
+      },
+      {
+        "query": "what tools can the agent call",
+        "expected_paths": [
+          "repopost/tools.py"
+        ],
+        "expected_terms": [
+          "tool registry",
+          "repo_overview",
+          "search_repo"
+        ],
+        "matched_rank": 2,
+        "matched_path": "repopost/tools.py",
+        "top_paths": [
+          "AI-Agentic-System-Final-Assignment.md",
+          "repopost/tools.py",
+          "repopost/tools.py",
+          "repopost/tools.py",
+          "repopost/models.py"
+        ]
+      },
+      {
+        "query": "how does the agent loop plan act observe reflect",
+        "expected_paths": [
+          "repopost/agent.py"
+        ],
+        "expected_terms": [
+          "plan, act, observe, reflect",
+          "scripted",
+          "react"
+        ],
+        "matched_rank": 2,
+        "matched_path": "repopost/agent.py",
+        "top_paths": [
+          "README.md",
+          "repopost/agent.py",
+          "repopost/agent.py",
+          "README.md",
+          "agent.py"
+        ]
+      },
+      {
+        "query": "what is the AI Academy Ciklum context",
+        "expected_paths": [
+          "corpus/context/ai_academy_ciklum.md"
+        ],
+        "expected_terms": [
+          "ai academy",
+          "ciklum",
+          "capstone"
+        ],
+        "matched_rank": 1,
+        "matched_path": "corpus/context/ai_academy_ciklum.md",
+        "top_paths": [
+          "corpus/context/ai_academy_ciklum.md",
+          "corpus/context/ai_academy_ciklum.md",
+          "corpus/context/ai_academy_ciklum.md",
+          "corpus/context/ai_academy_ciklum.md",
+          "corpus/context/ai_academy_ciklum.md"
+        ]
+      },
+      {
+        "query": "what did the predecessor RAG chatbot do",
+        "expected_paths": [
+          "corpus/context/predecessor_rag_chatbot.md"
+        ],
+        "expected_terms": [
+          "rag chatbot",
+          "88 chunks",
+          "hybrid retrieval"
+        ],
+        "matched_rank": 1,
+        "matched_path": "corpus/context/predecessor_rag_chatbot.md",
+        "top_paths": [
+          "corpus/context/predecessor_rag_chatbot.md",
+          "corpus/context/predecessor_rag_chatbot.md",
+          "corpus/context/predecessor_rag_chatbot.md",
+          "corpus/context/predecessor_rag_chatbot.md",
+          "corpus/context/predecessor_rag_chatbot.md"
+        ]
+      },
+      {
+        "query": "how are secrets redacted before indexing",
+        "expected_paths": [
+          "repopost/text.py",
+          "repopost/corpus.py"
+        ],
+        "expected_terms": [
+          "redact_secrets",
+          "secret_findings",
+          "credential"
+        ],
+        "matched_rank": 1,
+        "matched_path": "repopost/text.py",
+        "top_paths": [
+          "repopost/text.py",
+          "tests/test_text.py",
+          "repopost/text.py",
+          "tests/test_text.py",
+          "repopost/corpus.py"
+        ]
+      },
+      {
+        "query": "what does the evaluation measure",
+        "expected_paths": [
+          "evaluate.py",
+          "repopost/evaluation.py"
+        ],
+        "expected_terms": [
+          "hit@",
+          "mrr",
+          "evaluate_retrieval"
+        ],
+        "matched_rank": 2,
+        "matched_path": "README.md",
+        "top_paths": [
+          "AI-Agentic-System-Final-Assignment.md",
+          "README.md",
+          "README.md",
+          "DEMO.md",
+          "README.md"
+        ]
+      },
+      {
+        "query": "how do I run the agent",
+        "expected_paths": [
+          "README.md"
+        ],
+        "expected_terms": [
+          "quick start",
+          "python agent.py"
+        ],
+        "matched_rank": 1,
+        "matched_path": "DEMO.md",
+        "top_paths": [
+          "DEMO.md",
+          "agent.py",
+          "repopost/agent.py",
+          "repopost/agent.py",
+          "evaluate.py"
+        ]
+      },
+      {
+        "query": "how is the LinkedIn post revised",
+        "expected_paths": [
+          "repopost/composer.py",
+          "repopost/critic.py"
+        ],
+        "expected_terms": [
+          "revise_post",
+          "revision engine",
+          "critique"
+        ],
+        "matched_rank": 1,
+        "matched_path": "repopost/critic.py",
+        "top_paths": [
+          "repopost/critic.py",
+          "README.md",
+          "repopost/critic.py",
+          "README.md",
+          "repopost/tools.py"
+        ]
+      },
+      {
+        "query": "what is the architecture of the system",
+        "expected_paths": [
+          "architecture.mmd",
+          "README.md"
+        ],
+        "expected_terms": [
+          "mermaid",
+          "flowchart",
+          "architecture.mmd"
+        ],
+        "matched_rank": 3,
+        "matched_path": "README.md",
+        "top_paths": [
+          "AI-Agentic-System-Final-Assignment.md",
+          "corpus/context/module4_notes.md",
+          "README.md",
+          "README.md",
+          "AI-Agentic-System-Final-Assignment.md"
+        ]
+      },
+      {
+        "query": "how are embeddings used",
+        "expected_paths": [
+          "repopost/retrieval.py"
+        ],
+        "expected_terms": [
+          "denseindex",
+          "sentence-transformers",
+          "bge-small"
+        ],
+        "matched_rank": 1,
+        "matched_path": "repopost/retrieval.py",
+        "top_paths": [
+          "repopost/retrieval.py",
+          "repopost/retrieval.py",
+          "repopost/retrieval.py",
+          ".env.example",
+          "requirements-optional.txt"
+        ]
+      },
+      {
+        "query": "what are the limitations",
+        "expected_paths": [
+          "README.md"
+        ],
+        "expected_terms": [
+          "limitations",
+          "human review",
+          "cpu-bound"
+        ],
+        "matched_rank": 1,
+        "matched_path": "corpus/context/predecessor_rag_chatbot.md",
+        "top_paths": [
+          "corpus/context/predecessor_rag_chatbot.md",
+          "README.md",
+          "corpus/context/predecessor_rag_chatbot.md",
+          "LICENSE",
+          "DEMO.md"
+        ]
+      }
+    ]
+  },
+  "baseline": {
+    "reflect": false,
+    "mode": "scripted",
+    "rows": [
+      {
+        "angle": "technical",
+        "first_score": 69,
+        "final_score": 69,
+        "delta": 0,
+        "first_issues": 6,
+        "final_issues": 6,
+        "evidence_coverage": 1.0,
+        "length": 1475,
+        "hashtags": "none",
+        "post": "Most portfolio projects describe what they built. This one can explain itself.\n\nRepoStory is a self-reflective repository analyst. It scans a codebase, retrieves the evidence that matters, drafts a LinkedIn post, scores that draft against a rubric, and rewrites it until the claims are grounded. The post you are reading was produced by the same loop it describes.\n\nUnder the hood, the pipeline has four stages. A structure-aware index splits Markdown by heading and Python by AST node, then stores the path, line range and heading with every chunk. A hybrid BM25 + embedding retrieval layer fuses keyword and vector candidates with reciprocal rank fusion. A tool registry gives the agent repository stats, file inspection, code search, context lookup, drafting, scoring and saving. The loop is plan, act, observe, reflect.\n\nOn this repository, the index covers 39 files and 412 chunks across 25 Python files (5,707 lines of code and tests). The agent exposes 11 tools and a 100-point rubric. The evaluation measures retrieval hit@3 and the rubric delta between the first draft and the final post; on 14 labelled queries, hit@1 is 64% and hit@3 is 100%, so \"it looks good\" is not the success criterion.\n\nThe main lesson: fluent prose is cheap; traceable prose is the hard part. A rubric makes self-review concrete, and retrieval evaluation separates a bad answer from bad evidence. The agent still needs a human before anything is published, but the reasoning is inspectable."
+      },
+      {
+        "angle": "learning",
+        "first_score": 73,
+        "final_score": 73,
+        "delta": 0,
+        "first_issues": 5,
+        "final_issues": 5,
+        "evidence_coverage": 1.0,
+        "length": 1487,
+        "hashtags": "none",
+        "post": "I wanted my final project to do more than demo a happy path. I wanted it to show its work.\n\nRepoStory is a self-reflective repository analyst. It scans a codebase, retrieves the evidence that matters, drafts a LinkedIn post, scores that draft against a rubric, and rewrites it until the claims are grounded. The post you are reading was produced by the same loop it describes.\n\nUnder the hood, the pipeline has four stages. A structure-aware index splits Markdown by heading and Python by AST node, then stores the path, line range and heading with every chunk. A hybrid BM25 + embedding retrieval layer fuses keyword and vector candidates with reciprocal rank fusion. A tool registry gives the agent repository stats, file inspection, code search, context lookup, drafting, scoring and saving. The loop is plan, act, observe, reflect.\n\nOn this repository, the index covers 39 files and 412 chunks across 25 Python files (5,707 lines of code and tests). The agent exposes 11 tools and a 100-point rubric. The evaluation measures retrieval hit@3 and the rubric delta between the first draft and the final post; on 14 labelled queries, hit@1 is 64% and hit@3 is 100%, so \"it looks good\" is not the success criterion.\n\nThe main lesson: fluent prose is cheap; traceable prose is the hard part. A rubric makes self-review concrete, and retrieval evaluation separates a bad answer from bad evidence. The agent still needs a human before anything is published, but the reasoning is inspectable."
+      },
+      {
+        "angle": "launch",
+        "first_score": 78,
+        "final_score": 78,
+        "delta": 0,
+        "first_issues": 4,
+        "final_issues": 4,
+        "evidence_coverage": 1.0,
+        "length": 1484,
+        "hashtags": "none",
+        "post": "I gave my capstone one job: read its own repository and write the post you are reading.\n\nRepoStory is a self-reflective repository analyst. It scans a codebase, retrieves the evidence that matters, drafts a LinkedIn post, scores that draft against a rubric, and rewrites it until the claims are grounded. The post you are reading was produced by the same loop it describes.\n\nUnder the hood, the pipeline has four stages. A structure-aware index splits Markdown by heading and Python by AST node, then stores the path, line range and heading with every chunk. A hybrid BM25 + embedding retrieval layer fuses keyword and vector candidates with reciprocal rank fusion. A tool registry gives the agent repository stats, file inspection, code search, context lookup, drafting, scoring and saving. The loop is plan, act, observe, reflect.\n\nOn this repository, the index covers 39 files and 412 chunks across 25 Python files (5,707 lines of code and tests). The agent exposes 11 tools and a 100-point rubric. The evaluation measures retrieval hit@3 and the rubric delta between the first draft and the final post; on 14 labelled queries, hit@1 is 64% and hit@3 is 100%, so \"it looks good\" is not the success criterion.\n\nThe main lesson: fluent prose is cheap; traceable prose is the hard part. A rubric makes self-review concrete, and retrieval evaluation separates a bad answer from bad evidence. The agent still needs a human before anything is published, but the reasoning is inspectable."
+      }
+    ],
+    "avg_first": 73.3,
+    "avg_final": 73.3,
+    "avg_delta": 0
+  },
+  "reflected": {
+    "reflect": true,
+    "mode": "scripted",
+    "rows": [
+      {
+        "angle": "technical",
+        "first_score": 69,
+        "final_score": 100,
+        "delta": 31,
+        "first_issues": 6,
+        "final_issues": 0,
+        "evidence_coverage": 1.0,
+        "length": 1952,
+        "hashtags": "#AIAcademy, #Ciklum, #AgenticAI, #RAG, #GenerativeAI",
+        "post": "Most portfolio projects describe what they built. This one can explain itself.\n\nRepoStory is a self-reflective repository analyst. It scans a codebase, retrieves the evidence that matters, drafts a LinkedIn post, scores that draft against a rubric, and rewrites it until the claims are grounded. The post you are reading was produced by the same loop it describes.\n\nThis is the final capstone of the AI Academy Engineering Track at Ciklum. It builds on my Module 4 RAG chatbot, which turned 78 lecture pages into 88 chunks with BGE embeddings, ChromaDB and hybrid retrieval. The capstone adds the missing layer: tool calling, self-critique and a measurable revision loop.\n\nUnder the hood, the pipeline has four stages. A structure-aware index splits Markdown by heading and Python by AST node, then stores the path, line range and heading with every chunk. A hybrid BM25 + embedding retrieval layer fuses keyword and vector candidates with reciprocal rank fusion. A tool registry gives the agent repository stats, file inspection, code search, context lookup, drafting, scoring and saving. The loop is plan, act, observe, reflect.\n\nOn this repository, the index covers 39 files and 412 chunks across 25 Python files (5,707 lines of code and tests). The agent exposes 11 tools and a 100-point rubric. The evaluation measures retrieval hit@3 and the rubric delta between the first draft and the final post; on 14 labelled queries, hit@1 is 64% and hit@3 is 100%, so \"it looks good\" is not the success criterion.\n\nThe main lesson: fluent prose is cheap; traceable prose is the hard part. A rubric makes self-review concrete, and retrieval evaluation separates a bad answer from bad evidence. The agent still needs a human before anything is published, but the reasoning is inspectable.\n\nIf you are building agentic systems, start with the evaluation, then earn the prose. I would be glad to compare notes.\n\n#AIAcademy #Ciklum #AgenticAI #RAG #GenerativeAI"
+      },
+      {
+        "angle": "learning",
+        "first_score": 73,
+        "final_score": 100,
+        "delta": 27,
+        "first_issues": 5,
+        "final_issues": 0,
+        "evidence_coverage": 1.0,
+        "length": 1951,
+        "hashtags": "#AIAcademy, #Ciklum, #AgenticAI, #RAG, #GenerativeAI",
+        "post": "I wanted my final project to do more than demo a happy path. I wanted it to show its work.\n\nRepoStory is a self-reflective repository analyst. It scans a codebase, retrieves the evidence that matters, drafts a LinkedIn post, scores that draft against a rubric, and rewrites it until the claims are grounded. The post you are reading was produced by the same loop it describes.\n\nThis is the final capstone of the AI Academy Engineering Track at Ciklum. It builds on my Module 4 RAG chatbot, which turned 78 lecture pages into 88 chunks with BGE embeddings, ChromaDB and hybrid retrieval. The capstone adds the missing layer: tool calling, self-critique and a measurable revision loop.\n\nUnder the hood, the pipeline has four stages. A structure-aware index splits Markdown by heading and Python by AST node, then stores the path, line range and heading with every chunk. A hybrid BM25 + embedding retrieval layer fuses keyword and vector candidates with reciprocal rank fusion. A tool registry gives the agent repository stats, file inspection, code search, context lookup, drafting, scoring and saving. The loop is plan, act, observe, reflect.\n\nOn this repository, the index covers 39 files and 412 chunks across 25 Python files (5,707 lines of code and tests). The agent exposes 11 tools and a 100-point rubric. The evaluation measures retrieval hit@3 and the rubric delta between the first draft and the final post; on 14 labelled queries, hit@1 is 64% and hit@3 is 100%, so \"it looks good\" is not the success criterion.\n\nThe main lesson: fluent prose is cheap; traceable prose is the hard part. A rubric makes self-review concrete, and retrieval evaluation separates a bad answer from bad evidence. The agent still needs a human before anything is published, but the reasoning is inspectable.\n\nIf you are working through a similar build, I would be glad to compare notes on what made the difference.\n\n#AIAcademy #Ciklum #AgenticAI #RAG #GenerativeAI"
+      },
+      {
+        "angle": "launch",
+        "first_score": 78,
+        "final_score": 100,
+        "delta": 22,
+        "first_issues": 4,
+        "final_issues": 0,
+        "evidence_coverage": 1.0,
+        "length": 1936,
+        "hashtags": "#AIAcademy, #Ciklum, #AgenticAI, #RAG, #GenerativeAI",
+        "post": "I gave my capstone one job: read its own repository and write the post you are reading.\n\nRepoStory is a self-reflective repository analyst. It scans a codebase, retrieves the evidence that matters, drafts a LinkedIn post, scores that draft against a rubric, and rewrites it until the claims are grounded. The post you are reading was produced by the same loop it describes.\n\nThis is the final capstone of the AI Academy Engineering Track at Ciklum. It builds on my Module 4 RAG chatbot, which turned 78 lecture pages into 88 chunks with BGE embeddings, ChromaDB and hybrid retrieval. The capstone adds the missing layer: tool calling, self-critique and a measurable revision loop.\n\nUnder the hood, the pipeline has four stages. A structure-aware index splits Markdown by heading and Python by AST node, then stores the path, line range and heading with every chunk. A hybrid BM25 + embedding retrieval layer fuses keyword and vector candidates with reciprocal rank fusion. A tool registry gives the agent repository stats, file inspection, code search, context lookup, drafting, scoring and saving. The loop is plan, act, observe, reflect.\n\nOn this repository, the index covers 39 files and 412 chunks across 25 Python files (5,707 lines of code and tests). The agent exposes 11 tools and a 100-point rubric. The evaluation measures retrieval hit@3 and the rubric delta between the first draft and the final post; on 14 labelled queries, hit@1 is 64% and hit@3 is 100%, so \"it looks good\" is not the success criterion.\n\nThe main lesson: fluent prose is cheap; traceable prose is the hard part. A rubric makes self-review concrete, and retrieval evaluation separates a bad answer from bad evidence. The agent still needs a human before anything is published, but the reasoning is inspectable.\n\nIf you want to see the trace behind this post, the repository is public. Feedback is welcome.\n\n#AIAcademy #Ciklum #AgenticAI #RAG #GenerativeAI"
+      }
+    ],
+    "avg_first": 73.3,
+    "avg_final": 100,
+    "avg_delta": 26.7
+  },
+  "llm_run": null,
+  "retrieval_mode": "bm25"
+}

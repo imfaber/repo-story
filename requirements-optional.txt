@@ -1,0 +1,10 @@
+# Optional extras.  Install only if you want dense retrieval or a hosted LLM.
+#
+#   pip install -r requirements-optional.txt
+#
+# Dense retrieval: builds a BGE-small embedding index and fuses it with BM25.
+# The model is downloaded on first use (or pass --allow-download explicitly).
+sentence-transformers>=2.7,<4
+
+# Hosted LLM provider.  Ollama needs no package; it is called over HTTP.
+openai>=1.30,<2

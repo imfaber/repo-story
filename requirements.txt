@@ -1,0 +1,10 @@
+# RepoStory has no mandatory third-party dependencies.
+#
+# The core runtime (indexing, BM25 retrieval, drafting, the rubric, reflection,
+# reports and the evaluation harness) uses only the Python standard library.
+#
+# Optional extras are listed in requirements-optional.txt:
+#   pip install -r requirements-optional.txt
+#
+# That file adds dense retrieval (sentence-transformers) and a hosted LLM
+# (openai).  Ollama needs no Python package: it is called over HTTP.
