@@ -12,8 +12,8 @@
 | Retrieval | `bm25` (requested `bm25`) |
 | Chunks | 412 |
 | Tools | 11 |
-| Started | 2026-12-04T16:07:08+00:00 |
-| Duration | 0.03s |
+| Started | 2026-12-04T16:09:56+00:00 |
+| Duration | 0.04s |
 
 ## Final post
 
@@ -84,8 +84,8 @@ No rubric issues remain.
 | 7 | `search_repo` | `{"k": 5, "query": "evaluation retrieval hit rate rubric delta"}` | 5 hit(s) for 'evaluation retrieval hit rate rubric delta' | E26, E27, E15, E6, E28 | 1 ms |
 | 8 | `knowledge_lookup` | `{"k": 5, "query": "AI Academy Ciklum capstone final project context"}` | 5 context hit(s) for 'AI Academy Ciklum capstone final project context' | E10, E7, E29, E30, E8 | 0 ms |
 | 9 | `knowledge_lookup` | `{"k": 5, "query": "Module 4 RAG chatbot predecessor lecture slides chunks BGE ChromaDB"}` | 5 context hit(s) for 'Module 4 RAG chatbot predecessor lecture slides chunks BGE ChromaDB' | E31, E11, E32, E33, E34 | 0 ms |
-| 10 | `git_history` | `{}` | No git history available | — | 0 ms |
-| 11 | `draft_post` | `{"angle": "technical", "include_context": false}` | Drafted 1475 chars using 25 evidence item(s) | E1, E3, E6, E7, E8, E9, E10, E11, E12, E13, E14, E15, E20, E22, E24, E25, E26, E27, E28, E29, E30, E31, E32, E33, E34 | 3 ms |
+| 10 | `git_history` | `{}` | 1 commits on 'main' (1 dirty files) | — | 0 ms |
+| 11 | `draft_post` | `{"angle": "technical", "include_context": false}` | Drafted 1475 chars using 25 evidence item(s) | E1, E3, E6, E7, E8, E9, E10, E11, E12, E13, E14, E15, E20, E22, E24, E25, E26, E27, E28, E29, E30, E31, E32, E33, E34 | 2 ms |
 | 12 | `revise_post` | `{"angle": "technical", "text": "Most portfolio projects describe what they built. This one can explain itself.\n\nRepoStory is a self-reflective repository analyst. It scans a c...` | Revised 69 -> 100/100 (6 -> 0 issues) | E1, E3, E6, E7, E8, E9, E10, E11, E12, E13, E14, E15, E20, E22, E24, E25, E26, E27, E28, E29, E30, E31, E32, E33, E34 | 7 ms |
 
 ## Evidence ledger
@@ -141,7 +141,7 @@ The critic checks the post's numbers, technologies and file paths against these 
 | Kinds | code: 17, config: 3, context: 3, docs: 5, other: 2, test: 9 |
 | Dependencies | sentence-transformers, openai |
 | Entrypoints | `agent.py`, `evaluate.py`, `repopost/agent.py`, `repopost/corpus.py` |
-| Git | not available |
+| Git | 1 commits on `main` |
 
 | Top directory | Files | Lines |
 |---|---|---|

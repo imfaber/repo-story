@@ -26,7 +26,7 @@ This assignment combines engineering depth, system design, and practical evaluat
 
 ## 🎯 Objective
 
-Build upon your previous RAG chatbot and data preparation work (you can find it in `C:\Users\fmei\Downloads\Module 4\ai-academy-module-4`) to develop an AI-Agentic system capable of performing autonomous reasoning, taking meaningful tool-based actions, and reflecting on its own decisions and performance.
+Build upon your previous RAG chatbot and data preparation work (the Module 4 RAG chatbot) to develop an AI-Agentic system capable of performing autonomous reasoning, taking meaningful tool-based actions, and reflecting on its own decisions and performance.
 
 The goal is to demonstrate your ability to design a technically robust, self-reflective agentic system that integrates data retrieval, reasoning, action execution, and evaluation into a cohesive workflow.
 

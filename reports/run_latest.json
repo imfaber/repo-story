@@ -211,7 +211,7 @@
       "latency_ms": 0,
       "evidence_ids": [],
       "observation": {
-        "preview": "{\"root\": \".\", \"files\": 39, \"by_kind\": {\"code\": 17, \"config\": 3, \"context\": 3, \"docs\": 5, \"other\": 2, \"test\": 9}, \"by_language\": {\"Python\": 25, \"PowerShell\": 1}, \"loc\": 6554, \"code_loc\": 5707, \"top_dirs\": [{\"name\": \"repopost\", \"files\": 14, \"loc\": 4700}, {\"name\": \"(root)\", \"files\": 11, \"loc\": 892}, {\"name\": \"tests\", \"files\": 9, \"loc\": 629}, {\"name\": \"corpus\", \"files\": 3, \"loc\": 162}, {\"name\": \"scripts\", \"files\": 1, \"loc\": 90}, {\"name\": \".github\", \"files\": 1, \"loc\": 81}], \"dependencies\": [\"sentence-transformers\", \"openai\"], \"entrypoints\": [\"agent.py\", \"evaluate.py\", \"repopost/agent.py\", \"repopost/corpus.py\"], \"git\": {\"available\": false}, \"secret_findings\": 3, \"skipped\": {}, \"chunks_indexed\": 412, \"tools_available\": 11, \"retrieval_mode\": \"bm25\", \"retrieval_hit1\": 0.643, \"retrieval_hit3\": 1.0, \"retrieval_hit5\": 1.0, \"retrieval_mrr\": 0.798, \"retrieval_cases\": 14}"
+        "preview": "{\"root\": \".\", \"files\": 39, \"by_kind\": {\"code\": 17, \"config\": 3, \"context\": 3, \"docs\": 5, \"other\": 2, \"test\": 9}, \"by_language\": {\"Python\": 25, \"PowerShell\": 1}, \"loc\": 6554, \"code_loc\": 5707, \"top_dirs\": [{\"name\": \"repopost\", \"files\": 14, \"loc\": 4700}, {\"name\": \"(root)\", \"files\": 11, \"loc\": 892}, {\"name\": \"tests\", \"files\": 9, \"loc\": 629}, {\"name\": \"corpus\", \"files\": 3, \"loc\": 162}, {\"name\": \"scripts\", \"files\": 1, \"loc\": 90}, {\"name\": \".github\", \"files\": 1, \"loc\": 81}], \"dependencies\": [\"sentence-transformers\", \"openai\"], \"entrypoints\": [\"agent.py\", \"evaluate.py\", \"repopost/agent.py\", \"repopost/corpus.py\"], \"git\": {\"available\": true, \"branch\": \"main\", \"remote\": \"git@github.com:imfaber/repostory.git\", \"commit_count\": 1, \"dirty_files\": 1, \"recent_commits\": [{\"hash\": \"3197ca5\", \"author\": \"Fabrizio Meinero\", \"date\": \"2026-12-04\", \"subject\": \"RepoStory: self-reflective repository-to-LinkedIn agent\"}]}, \"secret_findings\": 3, \"skipped\": {}, \"chunks_indexed\": 412, \"tools_available\": 11, \"retrieval_mode\": \"bm25\", \"retrieval_hit1\": 0.643, \"retrieval_hit3\": 1.0, \"retrieval_hit5\": 1.0, \"retrieval_mrr\": 0.798, \"retrieval_cases\": 14}"
       }
     },
     {
@@ -603,11 +603,11 @@
       "tool": "git_history",
       "args": {},
       "ok": true,
-      "summary": "No git history available",
+      "summary": "1 commits on 'main' (1 dirty files)",
       "latency_ms": 0,
       "evidence_ids": [],
       "observation": {
-        "preview": "{\"available\": false}"
+        "preview": "{\"available\": true, \"branch\": \"main\", \"remote\": \"git@github.com:imfaber/repostory.git\", \"commit_count\": 1, \"dirty_files\": 1, \"recent_commits\": [{\"hash\": \"3197ca5\", \"author\": \"Fabrizio Meinero\", \"date\": \"2026-12-04\", \"subject\": \"RepoStory: self-reflective repository-to-LinkedIn agent\"}]}"
       }
     },
     {
@@ -619,7 +619,7 @@
       },
       "ok": true,
       "summary": "Drafted 1475 chars using 25 evidence item(s)",
-      "latency_ms": 3,
+      "latency_ms": 2,
       "evidence_ids": [
         "E1",
         "E3",
@@ -1163,7 +1163,19 @@
       "repopost/corpus.py"
     ],
     "git": {
-      "available": false
+      "available": true,
+      "branch": "main",
+      "remote": "git@github.com:imfaber/repostory.git",
+      "commit_count": 1,
+      "dirty_files": 1,
+      "recent_commits": [
+        {
+          "hash": "3197ca5",
+          "author": "Fabrizio Meinero",
+          "date": "2026-12-04",
+          "subject": "RepoStory: self-reflective repository-to-LinkedIn agent"
+        }
+      ]
     },
     "secret_findings": 3,
     "skipped": {},
@@ -1178,8 +1190,8 @@
   },
   "output_path": ".\\reports\\linkedin_post.md",
   "report_path": ".\\reports\\run_latest.md",
-  "started_at": "2026-12-04T16:07:08+00:00",
-  "duration_s": 0.03,
+  "started_at": "2026-12-04T16:09:56+00:00",
+  "duration_s": 0.04,
   "mode": "scripted",
   "notes": [
     "LLM disabled; using the deterministic composer."
