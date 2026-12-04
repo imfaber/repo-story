@@ -190,7 +190,11 @@ def render_evaluation_markdown(
     reflected: dict[str, Any],
     llm_run: dict[str, Any] | None = None,
     retrieval_mode: str = "bm25",
+    self_analysis: bool = True,
 ) -> str:
+    def metric(value: Any, pattern: str) -> str:
+        return "n/a" if value is None else format(value, pattern)
+
     lines: list[str] = []
     lines.append("# Evaluation")
     lines.append("")
@@ -203,30 +207,40 @@ def render_evaluation_markdown(
     lines.append("## Setup")
     lines.append("")
     lines.append(f"- Retrieval mode: `{retrieval_mode}`")
-    lines.append(f"- Retrieval queries: {retrieval['cases']} (labelled with the expected file or concept)")
+    if self_analysis:
+        lines.append(f"- Retrieval queries: {retrieval['cases']} (labelled with the expected file or concept)")
+    else:
+        lines.append(
+            "- Retrieval queries: not applicable (the labelled queries describe RepoStory's own files; "
+            "only post quality is measured for another repository)"
+        )
     lines.append(f"- Post angles: {', '.join(row['angle'] for row in baseline['rows'])}")
     lines.append("- Post evaluation mode: `scripted` (deterministic, so the reflection delta is isolated)")
     lines.append("")
     lines.append("## Retrieval quality")
     lines.append("")
-    lines.append("| Query | Hit@1 | Hit@3 | MRR | First match |")
-    lines.append("|---|---|---|---|---|")
-    for row in retrieval["rows"]:
-        rank = row["matched_rank"]
-        lines.append(
-            f"| {row['query']} | {'yes' if rank == 1 else 'no'} | "
-            f"{'yes' if rank and rank <= 3 else 'no'} | "
-            f"{('%.2f' % (1.0 / rank)) if rank else '0.00'} | "
-            f"{row['matched_path'] or '—'} |"
-        )
-    lines.append("")
-    lines.append("| Metric | Value |")
-    lines.append("|---|---|")
-    lines.append(f"| Hit@1 | {retrieval['hit@1']:.0%} |")
-    lines.append(f"| Hit@3 | {retrieval['hit@3']:.0%} |")
-    lines.append(f"| Hit@5 | {retrieval['hit@5']:.0%} |")
-    lines.append(f"| MRR | {retrieval['mrr']:.3f} |")
-    lines.append("")
+    if not self_analysis:
+        lines.append("Skipped: the retrieval labels are specific to the RepoStory repository.")
+        lines.append("")
+    else:
+        lines.append("| Query | Hit@1 | Hit@3 | MRR | First match |")
+        lines.append("|---|---|---|---|---|")
+        for row in retrieval["rows"]:
+            rank = row["matched_rank"]
+            lines.append(
+                f"| {row['query']} | {'yes' if rank == 1 else 'no'} | "
+                f"{'yes' if rank and rank <= 3 else 'no'} | "
+                f"{('%.2f' % (1.0 / rank)) if rank else '0.00'} | "
+                f"{row['matched_path'] or '—'} |"
+            )
+        lines.append("")
+        lines.append("| Metric | Value |")
+        lines.append("|---|---|")
+        lines.append(f"| Hit@1 | {metric(retrieval['hit@1'], '.0%')} |")
+        lines.append(f"| Hit@3 | {metric(retrieval['hit@3'], '.0%')} |")
+        lines.append(f"| Hit@5 | {metric(retrieval['hit@5'], '.0%')} |")
+        lines.append(f"| MRR | {metric(retrieval['mrr'], '.3f')} |")
+        lines.append("")
 
     lines.append("## Post quality and reflection gain")
     lines.append("")
@@ -251,12 +265,19 @@ def render_evaluation_markdown(
     lines.append("")
     lines.append("### What reflection actually fixed")
     lines.append("")
-    lines.append(
-        "The first draft is technically grounded but omits the AI Academy @ Ciklum context, "
-        "the predecessor RAG chatbot, hashtags and a closing prompt. The critic flags those as "
-        "`missing_ai_academy`, `missing_ciklum`, `missing_hashtags` and `missing_cta`; the revision "
-        "engine adds them from the evidence ledger and re-scores."
-    )
+    if self_analysis:
+        lines.append(
+            "The first draft is technically grounded but omits the AI Academy @ Ciklum context, "
+            "the predecessor RAG chatbot, hashtags and a closing prompt. The critic flags those as "
+            "`missing_ai_academy`, `missing_ciklum`, `missing_hashtags` and `missing_cta`; the revision "
+            "engine adds them from the evidence ledger and re-scores."
+        )
+    else:
+        lines.append(
+            "The first draft is grounded but incomplete: the critic flags missing context, proof, "
+            "formatting or a call to action, and the revision engine adds the missing sections from "
+            "the evidence ledger before re-scoring."
+        )
     lines.append("")
     if llm_run:
         lines.append("### LLM-assisted run")
@@ -313,10 +334,13 @@ def write_evaluation(
     reflected: dict[str, Any],
     llm_run: dict[str, Any] | None = None,
     retrieval_mode: str = "bm25",
+    self_analysis: bool = True,
 ) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(
-        render_evaluation_markdown(retrieval, baseline, reflected, llm_run, retrieval_mode),
+        render_evaluation_markdown(
+            retrieval, baseline, reflected, llm_run, retrieval_mode, self_analysis
+        ),
         encoding="utf-8",
     )
     json_path = path.with_suffix(".json")

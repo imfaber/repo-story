@@ -241,10 +241,16 @@ class ToolRegistry:
                 handler=self._search_repo,
             )
         )
+        knowledge_description = (
+            "Retrieve curated build context: AI Academy @ Ciklum, the capstone brief, "
+            "Module 4 lecture notes and the predecessor RAG chatbot."
+            if getattr(self.context.composer, "self_analysis", True)
+            else "Retrieve curated context files from the repository's corpus/context directory."
+        )
         self._register(
             Tool(
                 name="knowledge_lookup",
-                description="Retrieve curated build context: AI Academy @ Ciklum, the capstone brief, Module 4 lecture notes and the predecessor RAG chatbot.",
+                description=knowledge_description,
                 parameters={
                     "type": "object",
                     "properties": {
@@ -521,6 +527,7 @@ class ToolRegistry:
             angle=angle,
             min_chars=self.context.settings.target_min_chars,
             max_chars=self.context.settings.target_max_chars,
+            self_analysis=getattr(self.context.composer, "self_analysis", True),
         )
         response = self.context.llm.complete(system, user)
         polished = clean_llm_post(response.text)

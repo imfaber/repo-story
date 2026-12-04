@@ -12,10 +12,26 @@ def render_social_card(result: RunResult) -> str:
     files = result.overview.files
     chunks = result.overview.chunks_indexed
     tools = result.overview.tools_available
+    loc = result.overview.code_loc or result.overview.loc
     retrieval = result.retrieval.get("mode", "bm25")
     title = escape(result.project_name)
-    quote_one = "Fluent prose is cheap."
-    quote_two = "Traceable prose is the hard part."
+    title_size = 76 if len(title) <= 24 else 56 if len(title) <= 38 else 42
+    self_analysis = getattr(result, "self_analysis", True)
+    if self_analysis:
+        eyebrow = "AI ACADEMY ENGINEERING TRACK · CIKLUM"
+        subtitle = "A self-reflective repository-to-LinkedIn agent"
+        quote_one = "Fluent prose is cheap."
+        quote_two = "Traceable prose is the hard part."
+        third_value, third_label = tools, "agent tools"
+        footer = "Python · BM25 + BGE · tool calling · rubric reflection · offline evaluation"
+    else:
+        eyebrow = "PROJECT SNAPSHOT"
+        subtitle = "A repository explained from its own evidence"
+        quote_one = "The code is the source."
+        quote_two = "The post is the evidence."
+        third_value, third_label = f"{loc:,}", "lines of code"
+        languages = ", ".join(list(result.overview.by_language)[:3]) or "source"
+        footer = f"{languages} · evidence ledger · rubric reflection · offline evaluation"
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="{title} project card">
   <defs>
@@ -37,9 +53,9 @@ def render_social_card(result: RunResult) -> str:
   <circle cx="1060" cy="80" r="190" fill="#2dd4bf" opacity="0.06"/>
   <circle cx="1120" cy="560" r="240" fill="#60a5fa" opacity="0.05"/>
 
-  <text x="72" y="104" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="20" letter-spacing="3">AI ACADEMY ENGINEERING TRACK · CIKLUM</text>
-  <text x="72" y="190" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="76" font-weight="700">{title}</text>
-  <text x="74" y="238" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="28">A self-reflective repository-to-LinkedIn agent</text>
+  <text x="72" y="104" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="20" letter-spacing="3">{eyebrow}</text>
+  <text x="72" y="190" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="{title_size}" font-weight="700">{title}</text>
+  <text x="74" y="238" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="28">{subtitle}</text>
 
   <rect x="72" y="286" width="600" height="2" fill="url(#accent)" opacity="0.9"/>
   <text x="72" y="338" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-style="italic">{quote_one}</text>
@@ -58,8 +74,8 @@ def render_social_card(result: RunResult) -> str:
     </g>
     <g transform="translate(368, 402)">
       <rect width="132" height="86" rx="12" fill="#0f172a" stroke="#334155"/>
-      <text x="16" y="34" fill="#fbbf24" font-size="28" font-weight="700">{tools}</text>
-      <text x="16" y="62" fill="#94a3b8" font-size="16">agent tools</text>
+      <text x="16" y="34" fill="#fbbf24" font-size="28" font-weight="700">{third_value}</text>
+      <text x="16" y="62" fill="#94a3b8" font-size="16">{third_label}</text>
     </g>
     <g transform="translate(516, 402)">
       <rect width="156" height="86" rx="12" fill="#0f172a" stroke="#334155"/>
@@ -96,7 +112,7 @@ def render_social_card(result: RunResult) -> str:
     </g>
   </g>
 
-  <text x="72" y="566" fill="#64748b" font-family="Segoe UI, Arial, sans-serif" font-size="18">Python · BM25 + BGE · tool calling · rubric reflection · offline evaluation</text>
+  <text x="72" y="566" fill="#64748b" font-family="Segoe UI, Arial, sans-serif" font-size="18">{footer}</text>
   <text x="72" y="596" fill="#475569" font-family="Segoe UI, Arial, sans-serif" font-size="16">Human review before publishing · Full trace in reports/run_latest.md</text>
   <rect x="1040" y="548" width="88" height="4" rx="2" fill="url(#accent)"/>
 </svg>

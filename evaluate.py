@@ -77,13 +77,27 @@ def main() -> int:
 
     if not args.quiet:
         print(agent.summary())
-        print(f"Retrieval evaluation: {len(RETRIEVAL_CASES)} queries...")
-    retrieval = evaluate_retrieval(agent.retriever, RETRIEVAL_CASES, k=args.k)
+        if agent.self_analysis:
+            print(f"Retrieval evaluation: {len(RETRIEVAL_CASES)} queries...")
+        else:
+            print("Retrieval evaluation skipped: the labelled queries describe RepoStory's own files.")
+    if agent.self_analysis:
+        retrieval = evaluate_retrieval(agent.retriever, RETRIEVAL_CASES, k=args.k)
+        if not args.quiet:
+            print(
+                f"  hit@1={retrieval['hit@1']:.0%}  hit@3={retrieval['hit@3']:.0%}  "
+                f"hit@5={retrieval['hit@5']:.0%}  mrr={retrieval['mrr']:.3f}"
+            )
+    else:
+        retrieval = {
+            "cases": 0,
+            "rows": [],
+            "hit@1": None,
+            "hit@3": None,
+            "hit@5": None,
+            "mrr": None,
+        }
     if not args.quiet:
-        print(
-            f"  hit@1={retrieval['hit@1']:.0%}  hit@3={retrieval['hit@3']:.0%}  "
-            f"hit@5={retrieval['hit@5']:.0%}  mrr={retrieval['mrr']:.3f}"
-        )
         print("Post evaluation: reflection off...")
     baseline = evaluate_posts(agent, angles=angles, reflect=False, mode="scripted")
     if not args.quiet:
@@ -120,6 +134,7 @@ def main() -> int:
         reflected,
         llm_run=llm_run,
         retrieval_mode=agent.retriever.mode,
+        self_analysis=agent.self_analysis,
     )
     if not args.quiet:
         print()

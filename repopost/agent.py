@@ -69,6 +69,7 @@ class RepoStoryAgent:
     ):
         self.settings = settings
         self.settings.ensure_dirs()
+        self.self_analysis = self._detect_self_analysis(settings.repo_root)
         self.brief = self._load_brief()
         self.chunks, self.scanner, self.overview, self.stats = build_corpus(settings)
         self.retriever = HybridRetriever(
@@ -79,15 +80,28 @@ class RepoStoryAgent:
         )
         self.overview.chunks_indexed = len(self.chunks)
         self.overview.retrieval_mode = self.retriever.mode
-        self.retrieval_metrics = evaluate_retrieval(self.retriever, RETRIEVAL_CASES, k=5)
-        self.overview.retrieval_hit1 = self.retrieval_metrics["hit@1"]
-        self.overview.retrieval_hit3 = self.retrieval_metrics["hit@3"]
-        self.overview.retrieval_hit5 = self.retrieval_metrics["hit@5"]
-        self.overview.retrieval_mrr = self.retrieval_metrics["mrr"]
-        self.overview.retrieval_cases = self.retrieval_metrics["cases"]
+        if self.self_analysis:
+            self.retrieval_metrics = evaluate_retrieval(self.retriever, RETRIEVAL_CASES, k=5)
+            self.overview.retrieval_hit1 = self.retrieval_metrics["hit@1"]
+            self.overview.retrieval_hit3 = self.retrieval_metrics["hit@3"]
+            self.overview.retrieval_hit5 = self.retrieval_metrics["hit@5"]
+            self.overview.retrieval_mrr = self.retrieval_metrics["mrr"]
+            self.overview.retrieval_cases = self.retrieval_metrics["cases"]
+        else:
+            # The labelled queries describe RepoStory's own files.  Running
+            # them against another repository would produce a meaningless
+            # number, so the generic path reports post quality only.
+            self.retrieval_metrics = {
+                "cases": 0,
+                "rows": [],
+                "hit@1": None,
+                "hit@3": None,
+                "hit@5": None,
+                "mrr": None,
+            }
         self.llm, self.llm_notes = build_llm(settings, provider)
-        self.composer = Composer(settings)
-        self.critic = Critic(settings)
+        self.composer = Composer(settings, self_analysis=self.self_analysis)
+        self.critic = Critic(settings, self_analysis=self.self_analysis)
         self.ledger = EvidenceLedger()
         self.context = ToolContext(
             settings=settings,
@@ -174,6 +188,7 @@ class RepoStoryAgent:
             started_at=started_at,
             duration_s=time.time() - started,
             mode=mode_label,
+            self_analysis=self.self_analysis,
             notes=self.llm_notes + notes + self.retriever.notes,
         )
 
@@ -194,19 +209,20 @@ class RepoStoryAgent:
     ) -> tuple[str, list[Draft], list[str]]:
         notes: list[str] = []
         self.tools.call("repo_overview")
-        for query in SEARCH_PLAN:
+        for query in self._search_plan():
             self.tools.call("search_repo", {"query": query, "k": 5})
-        self.tools.call(
-            "knowledge_lookup",
-            {"query": "AI Academy Ciklum capstone final project context", "k": 5},
-        )
-        self.tools.call(
-            "knowledge_lookup",
-            {
-                "query": "Module 4 RAG chatbot predecessor lecture slides chunks BGE ChromaDB",
-                "k": 5,
-            },
-        )
+        if self.self_analysis:
+            self.tools.call(
+                "knowledge_lookup",
+                {"query": "AI Academy Ciklum capstone final project context", "k": 5},
+            )
+            self.tools.call(
+                "knowledge_lookup",
+                {
+                    "query": "Module 4 RAG chatbot predecessor lecture slides chunks BGE ChromaDB",
+                    "k": 5,
+                },
+            )
         self.tools.call("git_history")
 
         draft_result = self.tools.call(
@@ -320,7 +336,10 @@ class RepoStoryAgent:
         assert self.llm is not None
         notes: list[str] = ["ReAct mode: the LLM chose the tool sequence."]
         system = react_system_prompt(
-            self.tools.schemas_text(), self.brief, max_steps=10
+            self.tools.schemas_text(),
+            self.brief,
+            max_steps=10,
+            self_analysis=self.self_analysis,
         )
         conversation = (
             "Begin. Inspect the repository, gather evidence, draft the post, score it, "
@@ -433,13 +452,19 @@ class RepoStoryAgent:
                 ids.append(item.id)
         return ids or [item.id for item in self.ledger.all()[:4]]
 
-    @staticmethod
-    def _keywords() -> tuple[str, ...]:
-        return (
-            "ai academy", "ciklum", "capstone", "module 4", "rag chatbot",
-            "retrieval", "bm25", "embedding", "bge", "tool", "rubric",
-            "critic", "chunk", "reflection", "evaluation", "chromadb",
-        )
+    def _keywords(self) -> tuple[str, ...]:
+        if self.self_analysis:
+            return (
+                "ai academy", "ciklum", "capstone", "module 4", "rag chatbot",
+                "retrieval", "bm25", "embedding", "bge", "tool", "rubric",
+                "critic", "chunk", "reflection", "evaluation", "chromadb",
+            )
+        name = self.settings.project_name.lower()
+        terms = [name] if name else []
+        terms.extend(language.lower() for language in self.overview.by_language)
+        terms.extend(dependency.lower() for dependency in self.overview.dependencies)
+        terms.extend(("project", "code", "test", "file", "entry", "readme"))
+        return tuple(dict.fromkeys(term for term in terms if term))
 
     def _provider_label(self) -> str:
         if self.llm is None:
@@ -452,16 +477,53 @@ class RepoStoryAgent:
             candidate = self.settings.repo_root / candidate
         return candidate.resolve()
 
+    @staticmethod
+    def _detect_self_analysis(root: Path) -> bool:
+        """True only for the RepoStory checkout itself."""
+
+        return (root / "repopost" / "agent.py").exists() and (
+            root / "repopost" / "composer.py"
+        ).exists()
+
+    def _search_plan(self) -> tuple[str, ...]:
+        if self.self_analysis:
+            return SEARCH_PLAN
+        name = self.settings.project_name
+        return (
+            f"what does {name} do and what problem does it solve",
+            "project overview readme architecture",
+            "main entry point core logic",
+            "dependencies libraries technologies",
+            "tests and how to run the project",
+            f"{name} features usage",
+        )
+
     def _load_brief(self) -> str:
-        path = self.settings.repo_root / "AI-Agentic-System-Final-Assignment.md"
-        if path.exists():
+        if self.self_analysis:
+            path = self.settings.repo_root / "AI-Agentic-System-Final-Assignment.md"
+            if path.exists():
+                try:
+                    text = path.read_text(encoding="utf-8", errors="ignore").strip()
+                    if text:
+                        return text
+                except OSError:
+                    pass
+            return DEFAULT_BRIEF
+
+        for filename in ("README.md", "README.rst", "README.txt"):
+            path = self.settings.repo_root / filename
+            if not path.exists():
+                continue
             try:
                 text = path.read_text(encoding="utf-8", errors="ignore").strip()
-                if text:
-                    return text
             except OSError:
-                pass
-        return DEFAULT_BRIEF
+                continue
+            if text:
+                return truncate(text, 6000)
+        return (
+            f"Write a professional LinkedIn post about {self.settings.project_name}: "
+            "what it does, how it is built, and why it matters."
+        )
 
     def summary(self) -> str:
         return (

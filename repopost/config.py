@@ -9,10 +9,78 @@ environment.
 from __future__ import annotations
 
 import os
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
 VERSION = "1.0.0"
+
+
+def _clean_project_name(value: str) -> str:
+    """Turn a README title or package name into a short display name."""
+
+    value = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", value)
+    value = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", value)
+    value = re.sub(r"[*_`]", "", value)
+    value = re.sub(r"\s+", " ", value).strip(" -:.")
+    if not value:
+        return ""
+    if len(value) > 60:
+        for separator in (" - ", " — ", ": "):
+            if separator in value:
+                value = value.split(separator, 1)[0].strip()
+                break
+    return value[:60].strip()
+
+
+def infer_project_name(root: Path) -> str:
+    """Infer the project name from the repository, not from the tool's name."""
+
+    override = os.getenv("PROJECT_NAME", "").strip()
+    if override:
+        return _clean_project_name(override) or override
+
+    for filename in ("README.md", "README.rst", "README.txt"):
+        path = root / filename
+        if not path.exists():
+            continue
+        try:
+            text = path.read_text(encoding="utf-8", errors="ignore")
+        except OSError:
+            continue
+        for line in text.splitlines():
+            match = re.match(r"^#\s+(.+?)\s*$", line.strip())
+            if match:
+                name = _clean_project_name(match.group(1))
+                if name:
+                    return name
+
+    pyproject = root / "pyproject.toml"
+    if pyproject.exists():
+        try:
+            text = pyproject.read_text(encoding="utf-8", errors="ignore")
+        except OSError:
+            text = ""
+        match = re.search(r'(?m)^\s*name\s*=\s*"([^"]+)"', text)
+        if match:
+            name = _clean_project_name(match.group(1))
+            if name:
+                return name
+
+    package = root / "package.json"
+    if package.exists():
+        try:
+            import json
+
+            payload = json.loads(package.read_text(encoding="utf-8", errors="ignore"))
+            name = _clean_project_name(str(payload.get("name") or ""))
+            if name:
+                return name
+        except (OSError, ValueError, TypeError):
+            pass
+
+    name = _clean_project_name(root.name.replace("-", " ").replace("_", " "))
+    return name.title() if name.islower() else (name or "Project")
 
 
 def _load_dotenv(path: Path) -> None:
@@ -110,8 +178,12 @@ class Settings:
     max_hashtags: int = 5
 
     # ------------------------------------------------------------- reporting
-    project_name: str = "RepoStory"
+    project_name: str = ""
     context_dir: Path = field(default_factory=Path)
+
+    def __post_init__(self) -> None:
+        if not self.project_name:
+            self.project_name = infer_project_name(self.repo_root)
 
     @classmethod
     def load(cls, repo_root: str | Path = ".") -> "Settings":
@@ -155,7 +227,7 @@ class Settings:
             target_max_chars=_int("TARGET_MAX_CHARS", 2200),
             min_hashtags=_int("MIN_HASHTAGS", 3),
             max_hashtags=_int("MAX_HASHTAGS", 5),
-            project_name=_env("PROJECT_NAME", "RepoStory"),
+            project_name=infer_project_name(root),
         )
 
     def ensure_dirs(self) -> None:

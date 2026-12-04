@@ -9,6 +9,7 @@ turns the critic's issue codes into concrete edits.
 from __future__ import annotations
 
 import re
+from pathlib import Path
 from typing import Any
 
 from .config import Settings
@@ -16,6 +17,25 @@ from .models import Critique, Evidence, RepoOverview
 from .text import normalize_ws, split_sentences
 
 HASHTAGS = ["#AIAcademy", "#Ciklum", "#AgenticAI", "#RAG", "#GenerativeAI"]
+
+GENERIC_HOOKS = {
+    "technical": (
+        "Most repositories describe their files. Fewer explain the problem they solve. "
+        "This post looks at what {name} does and how it is built."
+    ),
+    "learning": "I read {name} as a system rather than a list of files. Here is what stood out.",
+    "launch": (
+        "I want to introduce {name}: what it does, how it is built, and what I learned along the way."
+    ),
+}
+
+GENERIC_CTAS = {
+    "technical": "If you are working on something similar, I would be glad to compare notes.",
+    "learning": "If you have read this codebase differently, I would be glad to compare notes.",
+    "launch": "The repository is public; feedback and questions are welcome.",
+}
+
+GENERIC_HASHTAGS = ["#OpenSource", "#SoftwareEngineering", "#BuildInPublic"]
 
 HYPE_REPLACEMENTS = {
     "production-ready": "designed for real use",
@@ -49,8 +69,10 @@ CTAS = {
 
 
 class Composer:
-    def __init__(self, settings: Settings):
+    def __init__(self, settings: Settings, self_analysis: bool = True):
         self.settings = settings
+        self.self_analysis = self_analysis
+        self._active_hashtags = HASHTAGS if self_analysis else list(GENERIC_HASHTAGS)
 
     # ---------------------------------------------------------------- compose
     def compose(
@@ -61,6 +83,9 @@ class Composer:
         include_context: bool = False,
     ) -> tuple[str, list[str]]:
         angle = angle if angle in HOOKS else "technical"
+        if not self.self_analysis:
+            return self._compose_generic(overview, evidence, angle, include_context)
+
         facts = self._facts(overview)
         context = self._context_facts(evidence)
         used: list[str] = []
@@ -95,6 +120,9 @@ class Composer:
         angle: str = "technical",
     ) -> tuple[str, list[str]]:
         angle = angle if angle in HOOKS else "technical"
+        if not self.self_analysis:
+            return self._revise_generic(text, critique, overview, evidence, angle)
+
         facts = self._facts(overview)
         context = self._context_facts(evidence)
         used: list[str] = []
@@ -181,15 +209,16 @@ class Composer:
         """
 
         angle = angle if angle in HOOKS else "technical"
+        hooks = self._hooks()
         paragraphs = self._paragraphs(text)
         if not paragraphs:
-            paragraphs = [HOOKS[angle]]
+            paragraphs = [hooks[angle]]
         paragraphs = [re.sub(r"(?m)^#{1,6}\s*", "", paragraph) for paragraph in paragraphs]
 
         first = paragraphs[0].lower()
-        known_hooks = [hook.lower() for hook in HOOKS.values()]
+        known_hooks = [hook.lower() for hook in hooks.values()]
         if not any(hook in first for hook in known_hooks) and "?" not in first:
-            paragraphs.insert(0, HOOKS[angle])
+            paragraphs.insert(0, hooks[angle])
 
         paragraphs = self._finalize_format(paragraphs, angle)
         if len(self._join(paragraphs)) > self.settings.target_max_chars:
@@ -201,6 +230,10 @@ class Composer:
     def _facts(self, overview: RepoOverview) -> dict[str, Any]:
         python_files = overview.by_language.get("Python", 0)
         loc = overview.code_loc or overview.loc
+        languages = sorted(
+            overview.by_language.items(), key=lambda item: item[1], reverse=True
+        )
+        primary_language = languages[0][0] if languages else ""
         return {
             "files": overview.files,
             "chunks": overview.chunks_indexed,
@@ -214,6 +247,15 @@ class Composer:
             "hit1": overview.retrieval_hit1,
             "hit3": overview.retrieval_hit3,
             "cases": overview.retrieval_cases,
+            "languages": [name for name, _ in languages],
+            "primary_language": primary_language,
+            "language_label": primary_language or "software",
+            "top_dirs": [
+                item.get("name", "")
+                for item in overview.top_dirs
+                if item.get("name") and item.get("name") != "(root)"
+            ],
+            "entrypoints": list(overview.entrypoints),
         }
 
     def _context_facts(self, evidence: list[Evidence]) -> dict[str, Any]:
@@ -332,6 +374,198 @@ class Composer:
         )
         return " ".join(sentences), context.get("evidence_ids", [])
 
+    # ------------------------------------------------------------ generic mode
+    def _compose_generic(
+        self,
+        overview: RepoOverview,
+        evidence: list[Evidence],
+        angle: str,
+        include_context: bool,
+    ) -> tuple[str, list[str]]:
+        facts = self._facts(overview)
+        summary = self._readme_summary(evidence)
+        self._active_hashtags = self._generic_hashtags(facts)
+        paragraphs = [
+            self._hooks()[angle],
+            self._generic_what_paragraph(facts, summary),
+            self._generic_how_paragraph(facts),
+            self._generic_proof_paragraph(facts),
+            self._generic_lesson_paragraph(),
+        ]
+        paragraphs = self._finalize_format(paragraphs, angle)
+        used = self._supporting_evidence_generic(evidence)
+        return self._join(paragraphs), used
+
+    def _revise_generic(
+        self,
+        text: str,
+        critique: Critique,
+        overview: RepoOverview,
+        evidence: list[Evidence],
+        angle: str,
+    ) -> tuple[str, list[str]]:
+        facts = self._facts(overview)
+        summary = self._readme_summary(evidence)
+        self._active_hashtags = self._generic_hashtags(facts)
+        issues = {issue.code for issue in critique.issues}
+        paragraphs = self._paragraphs(text)
+
+        if "unsupported_claim" in issues and critique.unsupported_claims:
+            paragraphs = self._remove_claims(paragraphs, critique.unsupported_claims)
+        if "hype_language" in issues or "professionalism" in issues:
+            paragraphs = [self._dehype(paragraph) for paragraph in paragraphs]
+        if "weak_hook" in issues or not paragraphs:
+            hook = self._hooks()[angle]
+            if paragraphs:
+                paragraphs[0] = hook
+            else:
+                paragraphs = [hook]
+
+        joined = " ".join(paragraphs).lower()
+        if any(code in issues for code in ("missing_project_name", "missing_purpose", "missing_what")):
+            if self.settings.project_name.lower() not in joined:
+                paragraphs.insert(1, self._generic_what_paragraph(facts, summary))
+        if "missing_how" in issues and not any(
+            term in joined for term in ("structure", "code", "entry", "test", "depend", "language")
+        ):
+            paragraphs.insert(min(2, len(paragraphs)), self._generic_how_paragraph(facts))
+        if ("missing_proof" in issues or "no_verifiable_claims" in issues) and not re.search(r"\b\d+\b", text):
+            paragraphs.append(self._generic_proof_paragraph(facts))
+
+        if "markdown_heading" in issues:
+            paragraphs = [re.sub(r"(?m)^#{1,6}\s*", "", paragraph) for paragraph in paragraphs]
+        if "all_caps" in issues:
+            paragraphs = [self._soften_caps(paragraph) for paragraph in paragraphs]
+        if "sentence_length" in issues:
+            paragraphs = [self._shorten_sentences(paragraph) for paragraph in paragraphs]
+        if "paragraph_structure" in issues and len(paragraphs) < 3:
+            paragraphs = self._split_into_paragraphs(paragraphs)
+
+        paragraphs = self._finalize_format(paragraphs, angle)
+        text = self._join(paragraphs)
+        if len(text) < self.settings.target_min_chars:
+            if "main lesson" not in text.lower():
+                paragraphs.insert(max(1, len(paragraphs) - 2), self._generic_lesson_paragraph())
+            paragraphs = self._finalize_format(paragraphs, angle)
+            text = self._join(paragraphs)
+        if len(text) > self.settings.target_max_chars:
+            paragraphs = self._trim(paragraphs)
+            paragraphs = self._finalize_format(paragraphs, angle)
+            text = self._join(paragraphs)
+        return text, self._supporting_evidence_generic(evidence)
+
+    def _generic_what_paragraph(self, facts: dict[str, Any], summary: str) -> str:
+        name = self.settings.project_name
+        language = facts.get("language_label") or "software"
+        if summary:
+            if summary.lower().startswith(name.lower()):
+                return summary
+            return f"{name} is a {language} project. {summary}"
+        return (
+            f"{name} is a {language} project with {facts['files']} files and "
+            f"{facts['loc']:,} lines of code and documentation."
+        )
+
+    def _generic_how_paragraph(self, facts: dict[str, Any]) -> str:
+        parts: list[str] = []
+        top_dirs = facts.get("top_dirs") or []
+        if top_dirs:
+            parts.append(
+                "The code is organised into "
+                + _join_list([f"`{item}`" for item in top_dirs[:4]])
+                + "."
+            )
+        languages = facts.get("languages") or []
+        if languages:
+            parts.append("The main languages are " + _join_list(languages[:3]) + ".")
+        entrypoints = facts.get("entrypoints") or []
+        if entrypoints:
+            parts.append(
+                "The entry points are "
+                + _join_list([f"`{item}`" for item in entrypoints[:3]])
+                + "."
+            )
+        dependencies = facts.get("dependencies") or []
+        if dependencies:
+            parts.append("It depends on " + _join_list(dependencies[:6]) + ".")
+        else:
+            parts.append("No third-party dependencies are declared.")
+        if facts.get("tests"):
+            noun = "test file" if facts["tests"] == 1 else "test files"
+            verb = "covers" if facts["tests"] == 1 else "cover"
+            parts.append(f"{facts['tests']} {noun} {verb} the core behaviour.")
+        return " ".join(parts)
+
+    def _generic_proof_paragraph(self, facts: dict[str, Any]) -> str:
+        text = (
+            f"The repository contains {facts['files']} files and {facts['loc']:,} lines; "
+            f"the analysis indexed {facts['chunks']} chunks."
+        )
+        if facts.get("tests"):
+            if facts["tests"] == 1:
+                text += " One of the files is a test."
+            else:
+                text += f" {facts['tests']} of the files are tests."
+        if facts.get("commits"):
+            noun = "commit" if facts["commits"] == 1 else "commits"
+            text += f" The git history has {facts['commits']} {noun}."
+        text += " Every number in this post comes from the repository itself, not from a prompt."
+        return text
+
+    def _generic_lesson_paragraph(self) -> str:
+        return (
+            "The main lesson: a repository is easier to trust when its claims can be traced to code. "
+            "The README explains the intent; the entry points, tests and dependencies show whether it holds."
+        )
+
+    def _readme_summary(self, evidence: list[Evidence]) -> str:
+        for item in evidence:
+            if Path(item.path).name.lower().startswith("readme"):
+                lines = []
+                for line in item.excerpt.splitlines():
+                    stripped = line.strip()
+                    if not stripped or stripped.startswith(("#", "[![", "```", "<")):
+                        continue
+                    lines.append(stripped)
+                summary = " ".join(lines)
+                summary = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", summary)
+                summary = re.sub(r"[*_`]", "", summary)
+                summary = re.sub(r"\s+", " ", summary).strip()
+                if summary:
+                    return " ".join(split_sentences(summary)[:2])[:320]
+        return ""
+
+    def _generic_hashtags(self, facts: dict[str, Any]) -> list[str]:
+        tags = ["#OpenSource", "#SoftwareEngineering"]
+        language = str(facts.get("primary_language") or "").replace(" ", "").replace("+", "p")
+        if language:
+            tags.append("#" + language)
+        dependencies = " ".join(facts.get("dependencies") or []).lower()
+        if any(
+            term in dependencies
+            for term in ("torch", "tensorflow", "openai", "langchain", "transformers", "anthropic", "ollama")
+        ) or "ai" in self.settings.project_name.lower():
+            tags.append("#AI")
+        tags.append("#BuildInPublic")
+        return list(dict.fromkeys(tags))[: self.settings.max_hashtags]
+
+    def _supporting_evidence_generic(self, evidence: list[Evidence]) -> list[str]:
+        readme = [
+            item.id for item in evidence if Path(item.path).name.lower().startswith("readme")
+        ]
+        if readme:
+            return readme[:2]
+        return [item.id for item in evidence[:4]]
+
+    def _hooks(self) -> dict[str, str]:
+        if self.self_analysis:
+            return HOOKS
+        name = self.settings.project_name
+        return {key: value.format(name=name) for key, value in GENERIC_HOOKS.items()}
+
+    def _ctas(self) -> dict[str, str]:
+        return CTAS if self.self_analysis else GENERIC_CTAS
+
     def _supporting_evidence(
         self, evidence: list[Evidence], context: dict[str, Any]
     ) -> list[str]:
@@ -436,7 +670,8 @@ class Composer:
 
         hashtag_re = re.compile(r"(?<!\w)#[A-Za-z][A-Za-z0-9_]*")
         hashtag_only = re.compile(r"^(?:#[A-Za-z][A-Za-z0-9_]*\s*)+$")
-        known_names = {tag.lstrip("#").lower() for tag in HASHTAGS}
+        hashtag_pool = self._active_hashtags or list(GENERIC_HASHTAGS)
+        known_names = {tag.lstrip("#").lower() for tag in hashtag_pool}
         existing = hashtag_re.findall(" ".join(paragraphs))
 
         body: list[str] = []
@@ -454,18 +689,18 @@ class Composer:
                 continue
             body.append(cleaned)
         if not body:
-            body = [HOOKS[angle]]
+            body = [self._hooks()[angle]]
 
         # The model may add its own CTA.  Keep exactly one, and use the
         # on-brand version so the closing line is stable across runs.
         body = [paragraph for paragraph in body if not self._looks_like_cta(paragraph)]
-        body.append(CTAS[angle])
+        body.append(self._ctas()[angle])
 
         existing_lower = {tag.lower() for tag in existing}
-        known = [tag for tag in HASHTAGS if tag.lower() in existing_lower]
+        known = [tag for tag in hashtag_pool if tag.lower() in existing_lower]
         others = [tag for tag in existing if tag.lower() not in {item.lower() for item in known}]
         merged: list[str] = []
-        for tag in known + others + HASHTAGS:
+        for tag in known + others + hashtag_pool:
             if tag.lower() not in {item.lower() for item in merged}:
                 merged.append(tag)
         body.append(" ".join(merged[: self.settings.max_hashtags]))

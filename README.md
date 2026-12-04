@@ -4,8 +4,6 @@
 
 RepoStory reads a code repository, retrieves the evidence that matters, drafts a LinkedIn post about the project, scores that draft against a rubric, and rewrites it until every claim is grounded.
 
-It is the final capstone of the **AI Academy Engineering Track at Ciklum**. The repository it analyses by default is its own, so the generated post has to survive exactly the same evidence checks that the agent applies to any other project.
-
 > Most portfolio projects describe what they built. This one can explain itself.
 
 ---
@@ -89,7 +87,7 @@ ollama pull qwen2.5:7b
 python agent.py --repo . --retrieval hybrid --allow-download
 ```
 
-Outputs:
+Outputs (written under the analysed repository):
 
 ```text
 reports/linkedin_post.md
@@ -103,6 +101,19 @@ Run the evaluation harness:
 ```powershell
 python evaluate.py --repo . --retrieval hybrid
 ```
+
+### Analyse another repository
+
+`--repo` is the repository under analysis, not the directory where RepoStory lives. Point it at any local checkout and the index, evidence ledger, post and reports all come from that checkout:
+
+```powershell
+python agent.py --repo ..\ai-academy-module-4 --provider none --retrieval bm25
+python evaluate.py --repo ..\ai-academy-module-4 --provider none --retrieval bm25
+```
+
+The project name is inferred from the target's README, `pyproject.toml` or `package.json`; set `PROJECT_NAME` to override it. In this mode the post is written generically (project, structure, entry points, tests, dependencies) without the AI Academy / Ciklum framing. The labelled retrieval queries are specific to RepoStory's own files, so `evaluate.py` skips retrieval metrics for other repositories and still measures post quality and the reflection delta.
+
+Outputs are written under the target repository's `reports/` directory. Use `--out` and `--report` to redirect them.
 
 Run the tests (standard library `unittest`, no `pytest` required):
 
@@ -243,11 +254,3 @@ The predecessor proves the RAG foundation. The capstone adds the agentic layer: 
 - **PDF and code extraction are heuristic.** Unusual layouts or generated code can produce awkward chunks.
 - **The agent does not publish.** Human review is a deliberate guardrail, not a missing feature.
 - **Dense retrieval is optional.** Without `sentence-transformers` or a cached model, the agent falls back to BM25 and says so in the run notes.
-
-## License
-
-MIT. See [LICENSE](LICENSE).
-
----
-
-Built for the **AI Academy Engineering Track at Ciklum**.

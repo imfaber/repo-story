@@ -274,14 +274,24 @@ def polish_prompt(
     angle: str,
     min_chars: int,
     max_chars: int,
+    self_analysis: bool = True,
 ) -> tuple[str, str]:
+    if self_analysis:
+        context_rule = (
+            "Keep the AI Academy @ Ciklum context, the word 'capstone', "
+            "the Module 4 RAG chatbot reference and the call to action. "
+        )
+    else:
+        context_rule = (
+            "Keep the project name, what the project does, how it is built and the call to action. "
+        )
     system = (
         "You are a careful LinkedIn editor for a senior engineer. "
         "Rewrite the draft so it sounds human, specific and professional. "
         "Preserve every fact. Do not add numbers, metrics, tool names, employers, dates, URLs or claims "
         "that are not in the evidence. Keep the same paragraphs, in the same order: do not delete a "
-        "paragraph or a specific fact. Keep the AI Academy @ Ciklum context, the word 'capstone', "
-        "the Module 4 RAG chatbot reference and the call to action. "
+        "paragraph or a specific fact. "
+        f"{context_rule}"
         f"Return only the post text, between {min_chars} and {max_chars} characters, with 3-5 hashtags. "
         "No markdown headings. No emoji spam. No hype."
     )
@@ -335,16 +345,27 @@ def clean_llm_post(text: str) -> str:
     return text.strip()
 
 
-def react_system_prompt(tool_schemas: str, brief: str, max_steps: int) -> str:
+def react_system_prompt(
+    tool_schemas: str, brief: str, max_steps: int, self_analysis: bool = True
+) -> str:
+    if self_analysis:
+        purpose = (
+            "inspect the repository and produce a grounded LinkedIn post about the project "
+            "for the AI Academy Engineering Track at Ciklum."
+        )
+        context_tool = "Call search_repo at least once and knowledge_lookup at least once. "
+    else:
+        purpose = "inspect the repository and produce a grounded LinkedIn post about the project."
+        context_tool = "Call search_repo at least once. "
     return (
-        "You are RepoStory, an autonomous repository analyst. Your job is to inspect the repository "
-        "and produce a grounded LinkedIn post about the project for the AI Academy Engineering Track at Ciklum.\n\n"
+        "You are RepoStory, an autonomous repository analyst. Your job is to "
+        f"{purpose}\n\n"
         "You act one step at a time. Return exactly one JSON object per turn:\n"
         '{"thought": "why this step", "action": "tool_name", "args": {...}}\n'
         "or, when the post is ready:\n"
         '{"thought": "why it is ready", "action": "finish", "args": {"post": "..."}}\n\n'
         f"You have at most {max_steps} steps. Use tools to gather evidence before drafting. "
-        "Call search_repo at least once and knowledge_lookup at least once. "
+        f"{context_tool}"
         "Draft, then call score_post. If the score is below 82, call revise_post. "
         "Never invent facts: every number, tool and claim must come from a tool observation.\n\n"
         f"BRIEF:\n{brief}\n\n"

@@ -199,12 +199,14 @@ class RunResult:
     started_at: str
     duration_s: float
     mode: str = "offline"
+    self_analysis: bool = True
     notes: list[str] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         return {
             "repo": self.repo,
             "project_name": self.project_name,
+            "self_analysis": self.self_analysis,
             "provider": self.provider,
             "retrieval": self.retrieval,
             "post": self.post,

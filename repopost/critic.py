@@ -49,8 +49,9 @@ class Claim:
 
 
 class Critic:
-    def __init__(self, settings: Settings):
+    def __init__(self, settings: Settings, self_analysis: bool = True):
         self.settings = settings
+        self.self_analysis = self_analysis
 
     # -------------------------------------------------------------- evaluate
     def evaluate(
@@ -138,73 +139,140 @@ class Critic:
             strengths.append("Claims are grounded in the retrieved evidence ledger.")
 
         # ---------------------------------------------------------- relevance
-        relevance = 0
-        context_hits = {
-            "ai academy": 6,
-            "ciklum": 6,
-            "capstone": 4,
-            "final project": 4,
-            "module 4": 4,
-            "rag chatbot": 3,
-            "predecessor": 3,
-        }
-        matched_context = [term for term in context_hits if term in lower]
-        relevance += sum(context_hits[term] for term in matched_context)
-        if "ai academy" not in lower:
-            issues.append(
-                CritiqueIssue(
-                    code="missing_ai_academy",
-                    dimension="relevance",
-                    severity="high",
-                    message="The post does not mention the AI Academy context.",
-                    fix="Add a sentence explaining that this is the AI Academy Engineering Track capstone.",
+        if self.self_analysis:
+            relevance = 0
+            context_hits = {
+                "ai academy": 6,
+                "ciklum": 6,
+                "capstone": 4,
+                "final project": 4,
+                "module 4": 4,
+                "rag chatbot": 3,
+                "predecessor": 3,
+            }
+            matched_context = [term for term in context_hits if term in lower]
+            relevance += sum(context_hits[term] for term in matched_context)
+            if "ai academy" not in lower:
+                issues.append(
+                    CritiqueIssue(
+                        code="missing_ai_academy",
+                        dimension="relevance",
+                        severity="high",
+                        message="The post does not mention the AI Academy context.",
+                        fix="Add a sentence explaining that this is the AI Academy Engineering Track capstone.",
+                    )
                 )
-            )
-        if "ciklum" not in lower:
-            issues.append(
-                CritiqueIssue(
-                    code="missing_ciklum",
-                    dimension="relevance",
-                    severity="high",
-                    message="The post does not mention Ciklum.",
-                    fix="Name Ciklum explicitly in the context paragraph.",
+            if "ciklum" not in lower:
+                issues.append(
+                    CritiqueIssue(
+                        code="missing_ciklum",
+                        dimension="relevance",
+                        severity="high",
+                        message="The post does not mention Ciklum.",
+                        fix="Name Ciklum explicitly in the context paragraph.",
+                    )
                 )
-            )
-        if not any(term in lower for term in ("capstone", "final project", "module 4")):
-            issues.append(
-                CritiqueIssue(
-                    code="missing_capstone",
-                    dimension="relevance",
-                    severity="medium",
-                    message="The post does not say which assignment or module this is.",
-                    fix="Mention the capstone / final project / Module 4.",
+            if not any(term in lower for term in ("capstone", "final project", "module 4")):
+                issues.append(
+                    CritiqueIssue(
+                        code="missing_capstone",
+                        dimension="relevance",
+                        severity="medium",
+                        message="The post does not say which assignment or module this is.",
+                        fix="Mention the capstone / final project / Module 4.",
+                    )
                 )
+            scores["relevance"] = min(20, relevance)
+            if scores["relevance"] >= 16:
+                strengths.append("Clearly placed in the AI Academy @ Ciklum context.")
+        else:
+            relevance = 0
+            name = self.settings.project_name.lower()
+            name_words = [word for word in re.split(r"\W+", name) if len(word) > 2]
+            if name and (name in lower or any(word in lower for word in name_words)):
+                relevance += 8
+            else:
+                issues.append(
+                    CritiqueIssue(
+                        code="missing_project_name",
+                        dimension="relevance",
+                        severity="high",
+                        message="The post does not name the project it is about.",
+                        fix=f"Name {self.settings.project_name} in the opening paragraph.",
+                    )
+                )
+            purpose_terms = (
+                "does", "helps", "lets", "built", "project", "tool", "app", "library",
+                "service", "command", "manager", "system", "application",
             )
-        scores["relevance"] = min(20, relevance)
-        if scores["relevance"] >= 16:
-            strengths.append("Clearly placed in the AI Academy @ Ciklum context.")
+            if any(term in lower for term in purpose_terms):
+                relevance += 6
+            else:
+                issues.append(
+                    CritiqueIssue(
+                        code="missing_purpose",
+                        dimension="relevance",
+                        severity="medium",
+                        message="The post does not explain what the project does.",
+                        fix="Add a sentence describing the problem the project solves.",
+                    )
+                )
+            why_terms = (
+                "why", "because", "so that", "problem", "use", "learn", "goal",
+                "purpose", "benefit", "intent", "matters",
+            )
+            if any(term in lower for term in why_terms):
+                relevance += 6
+            else:
+                issues.append(
+                    CritiqueIssue(
+                        code="missing_why",
+                        dimension="relevance",
+                        severity="medium",
+                        message="The post does not explain why the project matters.",
+                        fix="Add the motivation or the problem the project addresses.",
+                    )
+                )
+            scores["relevance"] = min(20, relevance)
+            if scores["relevance"] >= 14:
+                strengths.append("Explains the project and why it matters.")
 
         # ------------------------------------------------------- completeness
         completeness = 0
-        what = any(term in lower for term in ("agent", "repo", "linkedin", "post", "draft", "reflect"))
-        how = any(
-            term in lower
-            for term in ("retrieval", "rag", "bm25", "embedding", "tool", "python", "pipeline", "critic", "rubric")
-        )
-        why = any(term in lower for term in ("academy", "ciklum", "capstone", "learn", "module"))
+        if self.self_analysis:
+            what = any(term in lower for term in ("agent", "repo", "linkedin", "post", "draft", "reflect"))
+            how = any(
+                term in lower
+                for term in ("retrieval", "rag", "bm25", "embedding", "tool", "python", "pipeline", "critic", "rubric")
+            )
+            why = any(term in lower for term in ("academy", "ciklum", "capstone", "learn", "module"))
+        else:
+            name = self.settings.project_name.lower()
+            what = name in lower or any(
+                term in lower for term in ("project", "tool", "app", "library", "service", "system")
+            )
+            how = any(
+                term in lower
+                for term in ("structure", "code", "built", "entry", "test", "depend", "language", "module", "file")
+            )
+            why = any(
+                term in lower
+                for term in ("why", "because", "so that", "problem", "use", "learn", "goal", "purpose", "intent")
+            )
         proof = bool(re.search(r"\b\d+\b", text)) and any(
-            term in lower for term in ("score", "rubric", "chunk", "file", "line", "test", "tool")
+            term in lower for term in ("score", "rubric", "chunk", "file", "line", "test", "tool", "commit")
         )
         completeness += 5 if what else 0
         completeness += 5 if how else 0
         completeness += 5 if why else 0
         completeness += 5 if proof else 0
-        for present, code, message, fix in (
-            (what, "missing_what", "The post does not explain what the agent does.", "Describe the repo-to-post workflow."),
-            (how, "missing_how", "The post does not explain how the agent was built.", "Name the retrieval, tool and reflection components."),
-            (why, "missing_why", "The post does not explain why it was built.", "Add the AI Academy / Ciklum motivation."),
-            (proof, "missing_proof", "The post has no concrete evidence or metric.", "Add a repo statistic or evaluation score."),
-        ):
+        messages = (
+            (what, "missing_what", "The post does not explain what the project does.", "Describe the project's purpose."),
+            (how, "missing_how", "The post does not explain how the project is built.", "Name the structure, entry points or dependencies."),
+            (why, "missing_why", "The post does not explain why the project matters.", "Add the motivation or the problem it addresses."),
+            (proof, "missing_proof", "The post has no concrete evidence or metric.", "Add a repository statistic or evaluation score."),
+        )
+        for present, code, message, fix in messages:
             if not present:
                 issues.append(
                     CritiqueIssue(
